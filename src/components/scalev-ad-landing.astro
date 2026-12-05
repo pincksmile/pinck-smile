@@ -18,6 +18,49 @@ const {
 const siteUrl = Astro.site ? Astro.site.origin : "https://pinck-smile.pages.dev";
 const canonicalURL = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toString();
+
+const runningCards = [
+  {
+    img: "/galery/pinck-smile-product.png",
+    title: "Pinck Smile Original",
+    tag: "Female Mood Booster",
+  },
+  {
+    img: "/galery/Pinck%20Smile.png",
+    title: "Pinck Smile Essence",
+    tag: "Favorit Wanita",
+  },
+  {
+    img: "/galery/Asiong.png",
+    title: "Pinck Smile 15ml",
+    tag: "Tersedia COD",
+  },
+  {
+    img: "/galery/Ecca%20P.png",
+    title: "Praktis & Elegan",
+    tag: "Privasi Terjaga",
+  },
+  {
+    img: "/products/complete-comfort-set.jpg",
+    title: "Complete Comfort Set",
+    tag: "Paket Hemat",
+  },
+  {
+    img: "/products/gentle-intimate-wash.jpg",
+    title: "Gentle Wash pH 4.0",
+    tag: "Perawatan Harian",
+  },
+  {
+    img: "/products/soothing-hydrating-mist.jpg",
+    title: "Hydrating Mist 60ml",
+    tag: "Segar & Nyaman",
+  },
+  {
+    img: "/products/ultimate-wellness-ritual.jpg",
+    title: "Ultimate Wellness Set",
+    tag: "Edisi Lengkap",
+  },
+];
 ---
 
 <!doctype html>
@@ -112,6 +155,20 @@ const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toS
       }
       .animate-cta-pulse {
         animation: pulseGlow 1.6s infinite ease-in-out;
+      }
+      @keyframes cardRunning {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-card-running {
+        display: flex;
+        width: max-content;
+        animation: cardRunning 26s linear infinite;
+        will-change: transform;
+      }
+      .card-running-wrapper:hover .animate-card-running,
+      .card-running-wrapper:active .animate-card-running {
+        animation-play-state: paused;
       }
     </style>
   </head>
@@ -1200,8 +1257,78 @@ const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toS
           />
         </div>
 
+        <!-- Running Image Cards Strip (Card Running) -->
+        <div class="mt-4">
+          <div class="px-3 mb-2 flex items-center justify-center">
+            <span class="inline-flex items-center gap-1.5 bg-[#FFEA00] text-[#800000] font-black-display uppercase text-[10px] tracking-wider px-3 py-1 rounded-full shadow">
+              <span>✨</span>
+              <span>Galeri &amp; Pilihan Produk Pinck Smile</span>
+              <span>✨</span>
+            </span>
+          </div>
+
+          <div class="card-running-wrapper relative w-full overflow-hidden py-1.5">
+            <!-- Edge fade overlays for smooth entry/exit inside 420px frame -->
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#D61E1E] to-transparent z-10"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-[#D61E1E] to-transparent z-10"></div>
+
+            <div class="animate-card-running">
+              <div class="flex gap-2.5 pr-2.5">
+                {runningCards.map((card) => (
+                  <a
+                    href="#form-pemesanan"
+                    class="w-[146px] shrink-0 bg-white rounded-2xl p-1.5 shadow-xl border-2 border-[#FFEA00]/85 flex flex-col overflow-hidden hover:scale-[1.03] transition-transform">
+                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-pink-50 border border-pink-100">
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="pt-1.5 pb-1 px-1 text-center">
+                      <p class="font-extrabold text-[11px] text-neutral-900 leading-tight truncate">
+                        {card.title}
+                      </p>
+                      <span class="inline-block mt-1 text-[9px] font-bold text-[#B80000] bg-red-50 border border-red-200 rounded-full px-2 py-0.5 leading-none">
+                        {card.tag}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              <div class="flex gap-2.5 pr-2.5" aria-hidden="true">
+                {runningCards.map((card) => (
+                  <a
+                    href="#form-pemesanan"
+                    tabindex="-1"
+                    class="w-[146px] shrink-0 bg-white rounded-2xl p-1.5 shadow-xl border-2 border-[#FFEA00]/85 flex flex-col overflow-hidden hover:scale-[1.03] transition-transform">
+                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-pink-50 border border-pink-100">
+                      <img
+                        src={card.img}
+                        alt=""
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="pt-1.5 pb-1 px-1 text-center">
+                      <p class="font-extrabold text-[11px] text-neutral-900 leading-tight truncate">
+                        {card.title}
+                      </p>
+                      <span class="inline-block mt-1 text-[9px] font-bold text-[#B80000] bg-red-50 border border-red-200 rounded-full px-2 py-0.5 leading-none">
+                        {card.tag}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Dark Red Curved Bottom Counter Banner -->
-        <div class="mt-3.5 bg-[#800000] rounded-t-[32px] pt-5 pb-6 px-4 text-center border-t-4 border-[#FFEA00]/60 shadow-inner">
+        <div class="mt-3 bg-[#800000] rounded-t-[32px] pt-5 pb-6 px-4 text-center border-t-4 border-[#FFEA00]/60 shadow-inner">
           <p class="font-extrabold text-white text-[14px] leading-snug">
             <span class="text-[#FFEA00] font-black-display">PINCK SMILE</span> Mood dan gairah wanita dipengaruhi banyak faktor. Kenali kebutuhan diri, rawat kesehatan, dan bangun komunikasi yang nyaman bersama pasangan.<br />
             <span class="text-[#FFEA00]">Tuntas Secara Alami, Privasi 100% Terjaga &amp; Kembali Harmonis Bersama Pasangan!</span>
