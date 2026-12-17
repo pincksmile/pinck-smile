@@ -1,0 +1,613 @@
+---
+import { SEO } from "astro-seo";
+import "@fontsource-variable/inter/index.css";
+import "../styles/global.css";
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
+const canonicalURL = new URL("/produk-original", siteUrl).toString();
+const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toString();
+
+const pageTitle = "Verifikasi Produk Original — PINCK SMILE Resmi";
+const pageDescription =
+  "Halaman verifikasi resmi produk original PINCK SMILE. Pastikan keaslian kemasan, nomor batch, panduan cek fisik asli vs palsu, dan bantuan langsung tim resmi.";
+
+const whatsappCheckMessage =
+  "Halo Kak, saya baru scan QR ke halaman /produk-original. Boleh bantu cek keaslian produk ini? Berikut saya lampirkan foto kemasan dan QR-nya.";
+const whatsappUrl = `https://wa.me/6288980874055?text=${encodeURIComponent(whatsappCheckMessage)}`;
+const shopeeUrl = "https://t.co/AGAPw9rHF0";
+const lazadaUrl =
+  "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5";
+
+const variantReferences = [
+  {
+    id: "pinck-smile-15ml",
+    label: "Pinck Smile 15ml",
+    fullName: "Pinck Smile Original (15ml)",
+    batch: "PS-15-2612 · Produksi Des 2026",
+    image: "/galery/pinck-smile-product.png",
+    alt: "Foto referensi kemasan asli Pinck Smile botol pipet 15ml dengan pencahayaan terang",
+    highlight: "Botol kaca frosted pink lembut, tutup pipet putih-emas rapat, tulisan label tajam dan rapi.",
+  },
+  {
+    id: "gentle-wash",
+    label: "Gentle Wash 150ml",
+    fullName: "Pinck Smile Gentle Intimate Wash (150ml)",
+    batch: "PS-GW-2612 · Produksi Des 2026",
+    image: "/products/gentle-intimate-wash.jpg",
+    alt: "Foto referensi kemasan asli Pinck Smile Gentle Intimate Wash 150ml",
+    highlight: "Botol pump matte pink dengan bingkai garis emas tipis pada label putih bersih.",
+  },
+  {
+    id: "hydrating-mist",
+    label: "Hydrating Mist 60ml",
+    fullName: "Pinck Smile Soothing Hydrating Mist (60ml)",
+    batch: "PS-HM-2612 · Produksi Des 2026",
+    image: "/products/soothing-hydrating-mist.jpg",
+    alt: "Foto referensi kemasan asli Pinck Smile Soothing Hydrating Mist 60ml",
+    highlight: "Botol frosted 60ml dengan leher semprotan rose-gold dan tutup bening presisi.",
+  },
+  {
+    id: "complete-set",
+    label: "Complete Set",
+    fullName: "Pinck Smile Complete Comfort Set",
+    batch: "PS-CS-2612 · Produksi Des 2026",
+    image: "/products/ultimate-wellness-ritual.jpg",
+    alt: "Foto referensi kemasan asli rangkaian lengkap Pinck Smile di atas kotak resmi",
+    highlight: "Kotak resmi berwarna krem lembut dengan cetakan logo emas yang rata dan bersih.",
+  },
+];
+
+const checkGuides = [
+  {
+    number: "01",
+    title: "Segel & Cetakan Kemasan",
+    body: "Kemasan asli memiliki segel yang rapi, warna cetakan yang konsisten, serta tulisan yang tajam dan mudah dibaca tanpa bagian buram atau terkelupas.",
+    photo: "/galery/pinck-smile-product.png",
+    photoAlt: "Contoh cetakan tajam dan segel tutup botol asli Pinck Smile",
+    photoNote: "Acuan cetak & segel tutup asli",
+  },
+  {
+    number: "02",
+    title: "Karakteristik Produk",
+    body: "Produk asli menghadirkan kualitas bahan, aroma/tekstur, dan rasa yang konsisten di setiap batch—tanpa perubahan menyengat atau tampilan yang aneh.",
+    photo: "/products/gentle-intimate-wash.jpg",
+    photoAlt: "Tampilan fisik kemasan dan konsistensi produk asli Pinck Smile",
+    photoNote: "Acuan warna & tampilan produk",
+  },
+  {
+    number: "03",
+    title: "Waspada Penawaran di Luar Jalur Resmi",
+    body: "Hati-hati dengan produk yang dijual dengan potongan harga tidak wajar di luar toko resmi, atau yang kemasannya sudah terbuka sebelum sampai ke tanganmu.",
+    photo: "/products/complete-comfort-set.jpg",
+    photoAlt: "Kemasan resmi tersegel Pinck Smile dari jalur distribusi resmi",
+    photoNote: "Hanya dari toko resmi tersegel",
+  },
+];
+
+const ritualSteps = [
+  {
+    step: "01",
+    title: "Siapkan jeda tenang",
+    text: "Luangkan waktu beberapa menit untuk dirimu sendiri setelah aktivitas padat agar tubuh dan pikiran lebih rileks.",
+  },
+  {
+    step: "02",
+    title: "Ikuti anjuran pada kemasan",
+    text: "Gunakan produk sesuai petunjuk serta takaran yang tertera jelas pada label resmi di botol atau kotak kemasan.",
+  },
+  {
+    step: "03",
+    title: "Tutup rapat setelah selesai",
+    text: "Pastikan tutup botol kembali terpasang erat dan simpan di tempat yang bersih, kering, serta sejuk.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FBF9FA" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <SEO
+      title={pageTitle}
+      description={pageDescription}
+      canonical={canonicalURL}
+      openGraph={{
+        basic: {
+          url: canonicalURL,
+          type: "website",
+          title: pageTitle,
+          image: ogImageUrl,
+        },
+        optional: {
+          siteName: "PINCK SMILE",
+          description: pageDescription,
+          locale: "id_ID",
+        },
+      }}
+    />
+
+    <!-- Meta Pixel Code -->
+    <script is:inline>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1888395735650432');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[#FBF9FA] text-[#29242A] antialiased selection:bg-[#FFE5F7] selection:text-[#29242A]">
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1888395735650432&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+
+    <!-- ===================================================================== -->
+    <!-- BLOK 1: HEADER & STATUS VERIFIKASI (PALING ATAS)                      -->
+    <!-- ===================================================================== -->
+    <header class="bg-white border-b border-[#EFE3EA]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <a href="/" class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6759B] rounded-lg">
+          <img
+            src="/pinck-smile-logo.svg"
+            alt="PINCK SMILE"
+            class="h-9 sm:h-10 w-auto object-contain"
+            width="135"
+            height="40"
+          />
+        </a>
+
+        <a
+          href="/products"
+          class="text-sm font-medium text-[#5C5359] hover:text-[#29242A] transition-colors whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center">
+          Katalog Resmi
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      <!-- Verification Hero & Batch Card -->
+      <section class="bg-white border-b border-[#EFE3EA] pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Left / Main Verification Statement -->
+            <div class="lg:col-span-7 space-y-5">
+              <!-- Soft Green Verification Status Indicator (Centered on small screens, clean start on desktop) -->
+              <div class="flex justify-center lg:justify-start">
+                <div class="inline-flex items-center gap-2 bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                  <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Terverifikasi melalui QR Resmi</span>
+                </div>
+              </div>
+
+              <h1 class="font-serif text-[28px] sm:text-4xl lg:text-[42px] font-semibold text-[#29242A] leading-[1.2] text-balance text-center lg:text-left">
+                Kamu baru saja memindai QR resmi kami. Tenang, langkahmu sudah tepat.
+              </h1>
+
+              <p class="text-[15px] sm:text-base text-[#5C5359] leading-relaxed max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+                Halaman ini kami siapkan supaya kamu bisa memastikan keaslian produk di tanganmu sekaligus tahu cara terbaik menikmatinya.
+              </p>
+
+              <!-- Kotak Info Verifikasi (Batch / Varian) -->
+              <div class="bg-[#FBF9FA] border border-[#E8D8E2] rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3.5 border-b border-[#EFE3EA]">
+                  <span class="text-xs font-medium text-[#756B72]">Status Verifikasi</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#065F46]">
+                    <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Terverifikasi melalui QR Resmi</span>
+                  </span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <span class="text-xs font-medium text-[#756B72] block">Varian / Batch</span>
+                  <p id="active-variant-batch" class="text-sm sm:text-base font-semibold text-[#29242A] tabular-nums">
+                    {variantReferences[0].fullName} • {variantReferences[0].batch}
+                  </p>
+                </div>
+
+                <!-- Variant Switcher so buyer can match the exact item in hand -->
+                <div class="pt-1">
+                  <span class="text-xs text-[#756B72] block mb-2">Pilih varian yang sedang kamu pegang:</span>
+                  <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih varian produk">
+                    {variantReferences.map((item, idx) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === 0 ? "true" : "false"}
+                        data-variant-btn
+                        data-variant-id={item.id}
+                        data-variant-fullname={item.fullName}
+                        data-variant-batch={item.batch}
+                        data-variant-image={item.image}
+                        data-variant-alt={item.alt}
+                        data-variant-highlight={item.highlight}
+                        class={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                          idx === 0
+                            ? "bg-[#29242A] text-white border-[#29242A]"
+                            : "bg-white text-[#5C5359] border-[#E8D8E2] hover:text-[#29242A] hover:border-[#C6759B]"
+                        }`}>
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <p class="pt-3.5 border-t border-[#EFE3EA] text-xs sm:text-[13px] text-[#5C5359] leading-relaxed">
+                  <strong class="text-[#29242A]">Catatan:</strong> Jika kode ini muncul di kemasan yang tidak tersegel atau terlihat janggal, segera hubungi tim resmi kami di bawah.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right / Bright Packaging Reference Card for Immediate Physical Comparison -->
+            <div class="lg:col-span-5">
+              <div class="bg-[#FFF7FB] border border-[#F0D5E4] rounded-2xl p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-[#9C4E74]">Foto Acuan Kemasan Asli</span>
+                  <span class="text-xs text-[#756B72]">Cahaya terang</span>
+                </div>
+
+                <div class="aspect-square w-full rounded-xl overflow-hidden bg-white border border-[#F0E6ED]">
+                  <img
+                    id="active-variant-img"
+                    src={variantReferences[0].image}
+                    alt={variantReferences[0].alt}
+                    referrerPolicy="no-referrer"
+                    class="w-full h-full object-cover transition-opacity duration-200"
+                    fetchpriority="high"
+                  />
+                </div>
+
+                <p id="active-variant-note" class="text-xs sm:text-[13px] text-[#5C5359] leading-relaxed">
+                  {variantReferences[0].highlight}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- BLOK 2: PANDUAN CEK FISIK ("ASLI VS. PALSU")                         -->
+      <!-- ===================================================================== -->
+      <section class="py-12 sm:py-16 bg-[#FBF9FA]" id="panduan-cek-fisik">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="max-w-xl mb-6 sm:mb-8 space-y-2">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
+              Cek 3 hal ini di kemasan yang kamu pegang
+            </h2>
+            <p class="text-sm text-[#5C5359] leading-relaxed">
+              Geser ke samping di ponsel atau periksa satu per satu sambil membandingkannya dengan kemasan di tanganmu.
+            </p>
+          </div>
+
+          <!-- Quick Jump Pills/Tabs on Mobile for effortless 1-thumb switching -->
+          <div class="flex md:hidden items-center gap-1.5 p-1 bg-[#F2E9EE] rounded-xl mb-4" aria-label="Navigasi poin cek fisik">
+            {checkGuides.map((guide, i) => (
+              <button
+                type="button"
+                data-scroll-card={guide.number}
+                class={`flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  i === 0 ? "bg-white text-[#29242A] shadow-xs" : "text-[#5C5359]"
+                }`}>
+                Poin {guide.number}
+              </button>
+            ))}
+          </div>
+
+          <!-- 3 Thumb-Scrollable Cards on Mobile -> Balanced 3-Column Grid on Desktop -->
+          <div
+            id="check-cards-scroller"
+            class="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0">
+            {checkGuides.map((item) => (
+              <article
+                id={`cek-poin-${item.number}`}
+                data-check-card={item.number}
+                class="w-[84%] sm:w-[68%] md:w-auto shrink-0 snap-center bg-white border border-[#EDE0E8] rounded-2xl overflow-hidden flex flex-col">
+                <div class="aspect-[4/3] w-full bg-[#FFF7FB] overflow-hidden border-b border-[#F3E9EF]">
+                  <img
+                    src={item.photo}
+                    alt={item.photoAlt}
+                    referrerPolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs text-[#9C4E74] font-semibold">
+                      <span class="tabular-nums">Poin {item.number}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="text-[#756B72] font-normal">{item.photoNote}</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-[#29242A] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p class="text-sm text-[#5C5359] leading-relaxed">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- BLOK 3: TOMBOL BANTUAN CEPAT & TOKO RESMI                            -->
+      <!-- ===================================================================== -->
+      <section class="py-12 sm:py-16 bg-white border-y border-[#EFE3EA]" id="bantuan-resmi">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+          <div class="space-y-2.5">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
+              Masih ragu atau ingin belanja lagi dengan tenang?
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#5C5359] leading-relaxed max-w-xl mx-auto">
+              Kirim foto kemasan dan kode QR-nya ke tim resmi kami untuk dibantu pengecekan manual, atau belanja ulang langsung melalui toko resmi.
+            </p>
+          </div>
+
+          <!-- Two Wide, Thumb-Friendly Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5 max-w-2xl mx-auto">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 min-h-[54px] px-6 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm sm:text-[15px] transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]">
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+              </svg>
+              <span>Tanya &amp; Verifikasi ke Tim Resmi</span>
+            </a>
+
+            <a
+              href="/products"
+              class="flex-1 min-h-[54px] px-6 py-3.5 rounded-xl bg-[#29242A] hover:bg-[#3F3741] text-white font-semibold text-sm sm:text-[15px] transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#29242A]">
+              <span>Kunjungi Toko Resmi Kami</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Quiet Official Marketplace Links -->
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-[13px] text-[#756B72]">
+            <span>Marketplace Resmi:</span>
+            <a
+              href={shopeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#D94326] hover:underline underline-offset-4 py-1">
+              Shopee Official Store ↗
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={lazadaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#0F146D] hover:underline underline-offset-4 py-1">
+              Lazada Official Store ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- BLOK 4: RITUAL PENGGUNAAN & CERITA HANGAT (PENUTUP)                   -->
+      <!-- ===================================================================== -->
+      <section class="py-14 sm:py-20 bg-[#FFF7FB]" id="ritual-penggunaan">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
+          <div class="max-w-2xl mx-auto text-center space-y-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
+              Jadikan momen ini jeda kecil yang menyenangkan buat dirimu
+            </h2>
+            <p class="text-[15px] sm:text-base text-[#5C5359] leading-[1.75]">
+              Bagi kami, produk ini bukan sekadar barang yang kamu beli—tapi bagian dari waktu rehat dan rasa percaya dirimu sehari-hari. Gunakan sesuai anjuran di kemasan, nikmati prosesnya pelan-pelan, dan biarkan dirimu merasa lebih baik setelahnya.
+            </p>
+          </div>
+
+          <!-- Poin Ritual Pemakaian Singkat -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            {ritualSteps.map((item) => (
+              <div class="bg-white border border-[#F0D5E4] rounded-2xl p-6 space-y-2">
+                <span class="text-xs font-semibold text-[#B85D8E] tabular-nums block">
+                  Langkah {item.step}
+                </span>
+                <h3 class="font-serif text-lg font-semibold text-[#29242A]">
+                  {item.title}
+                </h3>
+                <p class="text-sm text-[#5C5359] leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Personal Closing Line -->
+          <div class="pt-6 border-t border-[#EFE3EA] text-center max-w-xl mx-auto">
+            <p class="font-serif italic text-base sm:text-lg text-[#29242A] leading-relaxed">
+              “Terima kasih sudah memilih yang asli dan menjaga standar kualitas bersama kami.”
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Minimal Footer -->
+    <footer class="bg-white border-t border-[#EFE3EA] py-6 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#756B72]">
+        <p>© {new Date().getFullYear()} PINCK SMILE Indonesia. Produk Original Resmi.</p>
+        <div class="flex items-center gap-5">
+          <a href="/" class="hover:text-[#29242A] transition-colors">Beranda</a>
+          <a href="/products" class="hover:text-[#29242A] transition-colors">Katalog Produk</a>
+          <a href="/contact" class="hover:text-[#29242A] transition-colors">Hubungi CS</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        // Read optional ?varian= & ?batch= from QR code URL parameters
+        var params = new URLSearchParams(window.location.search);
+        var urlBatch = params.get("batch");
+        var urlVarian = params.get("varian");
+
+        var batchTextEl = document.getElementById("active-variant-batch");
+        var previewImgEl = document.getElementById("active-variant-img");
+        var previewNoteEl = document.getElementById("active-variant-note");
+        var variantButtons = document.querySelectorAll("[data-variant-btn]");
+
+        function setActiveVariant(btn, customBatch) {
+          if (!btn) return;
+          var fullName = btn.getAttribute("data-variant-fullname") || "";
+          var defaultBatch = btn.getAttribute("data-variant-batch") || "";
+          var imgSrc = btn.getAttribute("data-variant-image") || "";
+          var imgAlt = btn.getAttribute("data-variant-alt") || "";
+          var highlight = btn.getAttribute("data-variant-highlight") || "";
+
+          if (batchTextEl) {
+            batchTextEl.textContent = fullName + " • " + (customBatch || defaultBatch);
+          }
+          if (previewImgEl && imgSrc) {
+            previewImgEl.src = imgSrc;
+            previewImgEl.alt = imgAlt;
+          }
+          if (previewNoteEl && highlight) {
+            previewNoteEl.textContent = highlight;
+          }
+
+          variantButtons.forEach(function (b) {
+            var isCurrent = b === btn;
+            b.setAttribute("aria-selected", isCurrent ? "true" : "false");
+            if (isCurrent) {
+              b.className =
+                "min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-[#29242A] text-white border-[#29242A]";
+            } else {
+              b.className =
+                "min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-white text-[#5C5359] border-[#E8D8E2] hover:text-[#29242A] hover:border-[#C6759B]";
+            }
+          });
+        }
+
+        // Apply URL query parameters if QR contains ?varian= or ?batch=
+        if (urlVarian) {
+          var matched = Array.from(variantButtons).find(function (b) {
+            var id = (b.getAttribute("data-variant-id") || "").toLowerCase();
+            var label = (b.getAttribute("data-variant-fullname") || "").toLowerCase();
+            return id === urlVarian.toLowerCase() || label.indexOf(urlVarian.toLowerCase()) !== -1;
+          });
+          if (matched) {
+            setActiveVariant(matched, urlBatch);
+          } else if (urlBatch && batchTextEl) {
+            batchTextEl.textContent = urlVarian + " • " + urlBatch;
+          }
+        } else if (urlBatch && variantButtons[0]) {
+          setActiveVariant(variantButtons[0], urlBatch);
+        }
+
+        variantButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setActiveVariant(btn, null);
+          });
+        });
+
+        // Mobile quick-scroll tabs for Blok 2 cards
+        var scroller = document.getElementById("check-cards-scroller");
+        var jumpButtons = document.querySelectorAll("[data-scroll-card]");
+
+        function setActiveJumpTab(num) {
+          jumpButtons.forEach(function (btn) {
+            var isSelected = btn.getAttribute("data-scroll-card") === num;
+            if (isSelected) {
+              btn.className =
+                "flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap bg-white text-[#29242A] shadow-xs";
+            } else {
+              btn.className =
+                "flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-[#5C5359]";
+            }
+          });
+        }
+
+        jumpButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var num = btn.getAttribute("data-scroll-card");
+            var card = document.querySelector('[data-check-card="' + num + '"]');
+            if (card && scroller) {
+              var reduceMotion =
+                window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              var targetLeft = card.offsetLeft - (scroller.clientWidth - card.clientWidth) / 2;
+              scroller.scrollTo({
+                left: Math.max(0, targetLeft),
+                behavior: reduceMotion ? "auto" : "smooth",
+              });
+              setActiveJumpTab(num);
+            }
+          });
+        });
+
+        if (scroller) {
+          var ticking = false;
+          scroller.addEventListener(
+            "scroll",
+            function () {
+              if (ticking) return;
+              ticking = true;
+              window.requestAnimationFrame(function () {
+                var center = scroller.scrollLeft + scroller.clientWidth / 2;
+                var cards = scroller.querySelectorAll("[data-check-card]");
+                var closestNum = "01";
+                var closestDist = Infinity;
+                cards.forEach(function (c) {
+                  var cCenter = c.offsetLeft + c.clientWidth / 2;
+                  var dist = Math.abs(cCenter - center);
+                  if (dist < closestDist) {
+                    closestDist = dist;
+                    closestNum = c.getAttribute("data-check-card") || "01";
+                  }
+                });
+                setActiveJumpTab(closestNum);
+                ticking = false;
+              });
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
