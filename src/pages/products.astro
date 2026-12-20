@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import ProductVisual from "@/components/product-visual.astro";
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
 
 const defaultShippingDetails = {
   "@type": "OfferShippingDetails",
@@ -190,7 +190,7 @@ const breadcrumbSchema = {
       {
         products.map((product) => (
           <div 
-            class="product-card bg-white rounded-3xl p-6 sm:p-7 border border-[#F0D5E4] shadow-xs brand-card-hover flex flex-col justify-between group transition-all duration-300"
+            class="product-card card-holiday bg-white rounded-3xl p-6 sm:p-7 border border-[#F0D5E4] shadow-xs brand-card-hover flex flex-col justify-between group transition-all duration-300"
             data-category={product.category}>
             <div>
               <!-- Top Category & Badge -->
@@ -294,14 +294,14 @@ const breadcrumbSchema = {
           href="https://t.co/AGAPw9rHF0"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE4D2D] text-white text-xs font-semibold hover:bg-[#D43D1F] transition-colors shadow-xs">
+          class="btn-holiday inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE4D2D] text-white text-xs font-semibold hover:bg-[#D43D1F] transition-colors shadow-xs">
           <span>Shopee Mall ↗</span>
         </a>
         <a
           href="https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F146D] text-white text-xs font-semibold hover:bg-[#090C49] transition-colors shadow-xs">
+          class="btn-holiday inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F146D] text-white text-xs font-semibold hover:bg-[#090C49] transition-colors shadow-xs">
           <span>Lazada Official ↗</span>
         </a>
         <a

@@ -3,8 +3,8 @@ import { SEO } from "astro-seo";
 import "@fontsource-variable/inter/index.css";
 import "../styles/global.css";
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
-const canonicalURL = new URL("/produk-original", siteUrl).toString();
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
+const canonicalURL = new URL("/produk-original/", siteUrl).toString();
 const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toString();
 
 const pageTitle = "Verifikasi Produk Original — PINCK SMILE Resmi";

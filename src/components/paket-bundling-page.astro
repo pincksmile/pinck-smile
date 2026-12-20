@@ -199,7 +199,7 @@ const bundlingPackages = [
   },
 ];
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
 
 const defaultShippingDetails = {
   "@type": "OfferShippingDetails",
@@ -384,7 +384,7 @@ const breadcrumbSchema = {
         {
           bundlingPackages.map((pkg) => (
             <article
-              class={`rounded-3xl p-6 sm:p-7 border flex flex-col justify-between relative transition-all duration-300 hover:-translate-y-1 ${
+              class={`card-holiday rounded-3xl p-6 sm:p-7 border flex flex-col justify-between relative transition-all duration-300 hover:-translate-y-1 ${
                 pkg.popular
                   ? "bg-gradient-to-b from-[#FFF7FB] to-white border-2 border-[#D98AAF] shadow-xl"
                   : "bg-white border-[#F0D5E4] shadow-md hover:shadow-lg"

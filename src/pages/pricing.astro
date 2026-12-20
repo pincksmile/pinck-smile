@@ -63,7 +63,7 @@ const bundles = [
   },
 ];
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
 
 const defaultShippingDetails = {
   "@type": "OfferShippingDetails",
@@ -197,8 +197,11 @@ const breadcrumbSchema = {
   jsonLd={[pricingSchema, breadcrumbSchema]}>
   <Container class="py-16">
     <div class="text-center max-w-2xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF7FB] border border-[#F0D5E4] text-xs font-semibold tracking-wider text-[#D98AAF] uppercase mb-3">
-        Katalog & Paket Hemat
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF7FB] border border-[#F0D5E4] text-xs font-semibold tracking-wider text-[#D98AAF] uppercase">
+          Katalog &amp; Paket Hemat
+        </div>
+        <span class="holiday-badge">✨ Year-End Self-Care</span>
       </div>
       <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-[#29242A]">
         Pilihan Perawatan Sesuai Kebutuhan Anda
@@ -211,7 +214,7 @@ const breadcrumbSchema = {
     <div class="grid md:grid-cols-3 gap-8 mx-auto max-w-6xl">
       {
         bundles.map((bundle) => (
-          <div class={`rounded-3xl p-8 border flex flex-col justify-between relative brand-card-hover ${bundle.popular ? 'bg-[#FFF7FB] border-[#D98AAF] shadow-md' : 'bg-white border-[#F0D5E4]'}`}>
+          <div class={`card-holiday rounded-3xl p-8 border flex flex-col justify-between relative brand-card-hover ${bundle.popular ? 'bg-[#FFF7FB] border-[#D98AAF] shadow-md' : 'bg-white border-[#F0D5E4]'}`}>
             {bundle.popular && (
               <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D98AAF] text-white text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs">
                 Paling Diminati
@@ -292,14 +295,14 @@ const breadcrumbSchema = {
           href="https://t.co/AGAPw9rHF0"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE4D2D] text-white text-xs font-semibold hover:bg-[#D43D1F] transition-colors shadow-sm">
+          class="btn-holiday inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EE4D2D] text-white text-xs font-semibold hover:bg-[#D43D1F] transition-colors shadow-sm">
           <span>Shopee Official ↗</span>
         </a>
         <a
           href="https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F146D] text-white text-xs font-semibold hover:bg-[#090C49] transition-colors shadow-sm">
+          class="btn-holiday inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F146D] text-white text-xs font-semibold hover:bg-[#090C49] transition-colors shadow-sm">
           <span>Lazada Official ↗</span>
         </a>
         <a

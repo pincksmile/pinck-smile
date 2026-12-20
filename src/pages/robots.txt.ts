@@ -1,7 +1,10 @@
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = ({ site }) => {
-  const siteUrl = site ? site.toString().replace(/\/$/, "") : "https://pinck-smile.pages.dev";
+  const siteUrl = site
+    ? site.toString().replace(/\/$/, "")
+    : "https://pinck-smile.pincksmile.workers.dev";
+  const host = new URL(siteUrl).host;
 
   const robotsTxt = `User-agent: *
 Allow: /
@@ -26,10 +29,11 @@ User-agent: YandexBot
 Allow: /
 
 # Host
-Host: ${siteUrl}
+Host: ${host}
 
 # Sitemaps
 Sitemap: ${siteUrl}/sitemap-index.xml
+Sitemap: ${siteUrl}/sitemap.xml
 Sitemap: ${siteUrl}/sitemap-0.xml
 `;
 

@@ -15,8 +15,9 @@ const {
   canonicalPath = "/female-mood-booster",
 } = Astro.props;
 
-const siteUrl = Astro.site ? Astro.site.origin : "https://pinck-smile.pages.dev";
-const canonicalURL = new URL(canonicalPath, siteUrl).toString();
+const siteUrl = Astro.site ? Astro.site.origin : "https://pinck-smile.pincksmile.workers.dev";
+const normalizedCanonicalPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
+const canonicalURL = new URL(normalizedCanonicalPath, siteUrl).toString();
 const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toString();
 
 const runningCards = [

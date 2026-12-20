@@ -4,11 +4,16 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 
-const siteUrl = (
+const defaultSiteUrl = "https://pinck-smile.pincksmile.workers.dev";
+const envSiteUrl = (
   process.env.PUBLIC_SITE_URL ||
   process.env.SITE_URL ||
-  process.env.CF_PAGES_URL ||
-  "https://pinck-smile.pages.dev"
+  ""
+).trim();
+const isLegacyEnvUrl =
+  envSiteUrl.includes("netlify.app") || envSiteUrl.includes("pages.dev");
+const siteUrl = (
+  envSiteUrl && !isLegacyEnvUrl ? envSiteUrl : defaultSiteUrl
 ).replace(/\/$/, "");
 
 // https://astro.build/config

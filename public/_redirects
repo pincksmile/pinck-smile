@@ -1,5 +1,4 @@
-# Redirects for Sitemaps and Legacy URLs (Cloudflare Pages & Workers compatible)
-/sitemap.xml /sitemap-index.xml 301
+# Redirects for Legacy URLs (Cloudflare Pages & Workers compatible)
 /promo /promo-spesial 301
 /lp /promo-spesial 301
 /paket-bundle /paket-bundling 301

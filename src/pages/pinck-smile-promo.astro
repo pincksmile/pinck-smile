@@ -11,6 +11,8 @@ const logoProduct = "/pinck-smile-logo.png";
 const shopeeUrl = "#pemesanan";
 const lazadaUrl = "#pemesanan";
 const whatsappUrl = "#pemesanan";
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
+const canonicalURL = `${siteUrl}/pinck-smile-promo/`;
 ---
 
 <!doctype html>
@@ -22,7 +24,7 @@ const whatsappUrl = "#pemesanan";
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#fff5fb" />
     <title>{title}</title>
-    <link rel="canonical" href="https://pinck-smile.netlify.app/pinck-smile-promo" />
+    <link rel="canonical" href={canonicalURL} />
   </head>
 
   <body>

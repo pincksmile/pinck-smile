@@ -57,3 +57,86 @@ html {
   box-shadow: 0 12px 30px -10px rgba(217, 138, 175, 0.18);
 }
 
+/* ==========================================================================
+   Holiday Year-End Edition (Hapus / komentar bagian ini setelah Januari)
+   ========================================================================== */
+
+/* 1. Garis Aksen Festive di Bagian Paling Atas Website */
+body::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #d4af37, #e8b4b8, #2d5a4c, #d4af37);
+  background-size: 200% 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+/* 2. Efek Shimmer (Kilau Lembut) untuk Tombol CTA / Promo */
+@layer components {
+  .btn-holiday {
+    position: relative;
+    overflow: hidden;
+    background-color: #d97c8c;
+    color: #ffffff;
+  }
+
+  .btn-holiday::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 248, 220, 0.4),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: holiday-shine 4s infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes holiday-shine {
+  0% { left: -100%; }
+  25% { left: 150%; }
+  100% { left: 150%; }
+}
+
+/* 3. Badge "Holiday Edition" / "Year-End Self-Care" yang Elegan */
+.holiday-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7c5c26;
+  background-color: #fdf6e7;
+  border: 1px solid #e6d2a2;
+  border-radius: 50px;
+}
+
+/* 4. Bingkai Kartu Produk Bernuansa Hangat (Soft Glow) */
+.card-holiday {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.card-holiday:hover {
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.18);
+}
+
+/* 5. Tips Performa Tambahan untuk Pengguna HP */
+@media (prefers-reduced-motion: reduce) {
+  .btn-holiday::after {
+    animation: none;
+  }
+}
