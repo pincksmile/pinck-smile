@@ -258,48 +258,26 @@ const ritualSteps = [
         border-bottom: 0;
       }
 
-      .po-qr-placeholder {
-        width: 96px;
-        height: 96px;
-        margin: 0 auto;
-        background:
-          repeating-linear-gradient(0deg, #1d161e 0 4px, #ffffff 4px 8px),
-          repeating-linear-gradient(90deg, #1d161e 0 4px, #ffffff 4px 8px);
-        background-blend-mode: multiply;
-        border: 7px solid #ffffff;
-        outline: 1px solid #e2d4de;
-        border-radius: 10px;
-        position: relative;
-      }
-
-      .po-qr-placeholder::after {
-        content: "QR";
-        position: absolute;
-        inset: 28px;
+      .po-qr-frame {
+        display: inline-flex;
+        padding: 10px;
         background: #ffffff;
-        color: #1d161e;
-        font-size: 12px;
-        font-weight: 800;
-        display: grid;
-        place-items: center;
-        border-radius: 4px;
+        border: 1px solid #ead8e4;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(99, 52, 79, 0.06);
       }
 
-      .po-barcode {
-        height: 58px;
-        margin: 10px auto 8px;
-        max-width: 190px;
-        background: repeating-linear-gradient(
-          90deg,
-          #1d161e 0 2px,
-          #fff 2px 4px,
-          #1d161e 4px 5px,
-          #fff 5px 8px,
-          #1d161e 8px 12px,
-          #fff 12px 15px
-        );
-        border: 4px solid #fff;
-        border-radius: 6px;
+      .po-barcode-frame {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 12px;
+        margin: 10px auto 6px;
+        background: #ffffff;
+        border: 1px solid #ead8e4;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(99, 52, 79, 0.06);
+        max-width: 100%;
       }
 
       .po-mobile-cta {
@@ -685,8 +663,18 @@ const ritualSteps = [
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="rounded-2xl border border-[#F0D5E5] bg-[#FFF8FC] p-4 text-center">
                 <h3 class="text-xs font-semibold text-[#63344F] mb-3">Scan untuk informasi produk</h3>
-                <div class="po-qr-placeholder" aria-label="Ilustrasi posisi QR code pada kemasan"></div>
-                <p class="text-[11px] text-[#6F5E6D] mt-2.5">Gunakan QR asli yang tercetak pada kemasan produk</p>
+                <div class="po-qr-frame">
+                  <img
+                    src="/assets/aistudio/pinck_smile_qr_original_produk_493fbdee.png"
+                    alt="QR Code Resmi Pinck Smile Produk Original"
+                    width="176"
+                    height="176"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    class="w-40 h-40 sm:w-44 sm:h-44 object-contain"
+                  />
+                </div>
+                <p class="text-[11px] text-[#6F5E6D] mt-2.5">QR resmi Pinck Smile Produk Original</p>
               </div>
 
               <div class="rounded-2xl border border-[#F0D5E5] bg-[#FFF8FC] p-4 text-center flex flex-col justify-center">
@@ -694,11 +682,20 @@ const ritualSteps = [
                 <p class="text-xs font-extrabold tracking-[0.14em] text-[#2D2430] tabular-nums">
                   EX-23122028
                 </p>
-                <div class="po-barcode" aria-label="Ilustrasi posisi barcode pada kemasan"></div>
-                <p class="text-xs font-extrabold tracking-[0.14em] text-[#2D2430] tabular-nums">
-                  123618&nbsp;&nbsp;020159
+                <div class="po-barcode-frame">
+                  <img
+                    src="/pinck-smile-barcode-ean13.svg"
+                    alt="Barcode EAN-13 Resmi Pinck Smile 2123618 020159"
+                    width="226"
+                    height="104"
+                    loading="lazy"
+                    class="w-full max-w-[226px] h-auto object-contain"
+                  />
+                </div>
+                <p class="text-xs font-extrabold tracking-[0.12em] text-[#2D2430] tabular-nums">
+                  2123618&nbsp;&nbsp;020159
                 </p>
-                <p class="text-[11px] text-[#6F5E6D] mt-2">Contoh acuan posisi kode &amp; barcode label</p>
+                <p class="text-[11px] text-[#6F5E6D] mt-2">Barcode EAN-13 resmi Pinck Smile</p>
               </div>
             </div>
           </article>
