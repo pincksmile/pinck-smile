@@ -3,30 +3,32 @@ import { SEO } from "astro-seo";
 import "@fontsource-variable/inter/index.css";
 import "../styles/global.css";
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
+const siteUrl = Astro.site
+  ? Astro.site.toString().replace(/\/$/, "")
+  : "https://pinck-smile.pincksmile.workers.dev";
 const canonicalURL = new URL("/produk-original/", siteUrl).toString();
 const ogImageUrl = new URL("/products/complete-comfort-set-og.jpg", siteUrl).toString();
 
-const pageTitle = "Verifikasi Produk Original — PINCK SMILE Resmi";
+const pageTitle = "Verifikasi Produk Original — PINCK SMILE Botanical Drops 15 ml";
 const pageDescription =
-  "Halaman verifikasi resmi produk original PINCK SMILE. Pastikan keaslian kemasan, nomor batch, panduan cek fisik asli vs palsu, dan bantuan langsung tim resmi.";
+  "Halaman verifikasi resmi produk original PINCK SMILE Botanical Drops 15 ml. Cek keaslian kemasan, Supplement Facts, petunjuk & perhatian penggunaan, kode produk, serta bantuan tim resmi.";
 
 const whatsappCheckMessage =
   "Halo Kak, saya baru scan QR ke halaman /produk-original. Boleh bantu cek keaslian produk ini? Berikut saya lampirkan foto kemasan dan QR-nya.";
 const whatsappUrl = `https://wa.me/6288980874055?text=${encodeURIComponent(whatsappCheckMessage)}`;
 const shopeeUrl = "https://t.co/AGAPw9rHF0";
-const lazadaUrl =
-  "https://t.co/U6YhbyVpt8";
+const lazadaUrl = "https://t.co/U6YhbyVpt8";
 
 const variantReferences = [
   {
     id: "pinck-smile-15ml",
-    label: "Pinck Smile 15ml",
+    label: "Botanical Drops 15ml",
     fullName: "Pinck Smile Original (15ml)",
-    batch: "PS-15-2612 · Produksi Des 2026",
+    batch: "EX-23122028 · Netto 15 ml",
     image: "/galery/pinck-smile-product.png",
     alt: "Foto referensi kemasan asli Pinck Smile botol pipet 15ml dengan pencahayaan terang",
-    highlight: "Botol kaca frosted pink lembut, tutup pipet putih-emas rapat, tulisan label tajam dan rapi.",
+    highlight:
+      "Botol kaca frosted pink lembut, tutup pipet putih-emas rapat, tulisan label tajam dan rapi.",
   },
   {
     id: "gentle-wash",
@@ -35,7 +37,8 @@ const variantReferences = [
     batch: "PS-GW-2612 · Produksi Des 2026",
     image: "/products/gentle-intimate-wash.jpg",
     alt: "Foto referensi kemasan asli Pinck Smile Gentle Intimate Wash 150ml",
-    highlight: "Botol pump matte pink dengan bingkai garis emas tipis pada label putih bersih.",
+    highlight:
+      "Botol pump matte pink dengan bingkai garis emas tipis pada label putih bersih.",
   },
   {
     id: "hydrating-mist",
@@ -44,7 +47,8 @@ const variantReferences = [
     batch: "PS-HM-2612 · Produksi Des 2026",
     image: "/products/soothing-hydrating-mist.jpg",
     alt: "Foto referensi kemasan asli Pinck Smile Soothing Hydrating Mist 60ml",
-    highlight: "Botol frosted 60ml dengan leher semprotan rose-gold dan tutup bening presisi.",
+    highlight:
+      "Botol frosted 60ml dengan leher semprotan rose-gold dan tutup bening presisi.",
   },
   {
     id: "complete-set",
@@ -53,7 +57,8 @@ const variantReferences = [
     batch: "PS-CS-2612 · Produksi Des 2026",
     image: "/products/ultimate-wellness-ritual.jpg",
     alt: "Foto referensi kemasan asli rangkaian lengkap Pinck Smile di atas kotak resmi",
-    highlight: "Kotak resmi berwarna krem lembut dengan cetakan logo emas yang rata dan bersih.",
+    highlight:
+      "Kotak resmi berwarna krem lembut dengan cetakan logo emas yang rata dan bersih.",
   },
 ];
 
@@ -65,8 +70,10 @@ const checkGuides = [
     photo: "/galery/pinck-smile-product.png",
     photoAlt: "Contoh cetakan tajam dan segel tutup botol asli Pinck Smile",
     photoNote: "Acuan cetak & segel tutup asli",
-    authenticCue: "Segel plastik/tutup rapat sempurna, warna pink lembut rata, dan huruf pada label tercetak tajam tanpa tinta luntur.",
-    warningCue: "Label tampak fotokopian, miring, bernoda tinta, atau segel sudah longgar dan terlihat pernah dibuka.",
+    authenticCue:
+      "Segel plastik/tutup rapat sempurna, warna pink lembut rata, dan huruf pada label tercetak tajam tanpa tinta luntur.",
+    warningCue:
+      "Label tampak fotokopian, miring, bernoda tinta, atau segel sudah longgar dan terlihat pernah dibuka.",
   },
   {
     number: "02",
@@ -75,8 +82,10 @@ const checkGuides = [
     photo: "/products/gentle-intimate-wash.jpg",
     photoAlt: "Tampilan fisik kemasan dan konsistensi produk asli Pinck Smile",
     photoNote: "Acuan warna & tampilan produk",
-    authenticCue: "Tekstur lembut dan jernih, aroma ringan alami sesuai varian, serta tidak ada endapan atau gumpalan asing.",
-    warningCue: "Bau menyengat seperti bahan kimia keras, warna cairan berubah keruh, atau terasa perih tidak wajar saat dicek.",
+    authenticCue:
+      "Tekstur lembut dan jernih, aroma ringan alami sesuai varian, serta tidak ada endapan atau gumpalan asing.",
+    warningCue:
+      "Bau menyengat seperti bahan kimia keras, warna cairan berubah keruh, atau terasa perih tidak wajar saat dicek.",
   },
   {
     number: "03",
@@ -85,8 +94,10 @@ const checkGuides = [
     photo: "/products/complete-comfort-set.jpg",
     photoAlt: "Kemasan resmi tersegel Pinck Smile dari jalur distribusi resmi",
     photoNote: "Hanya dari toko resmi tersegel",
-    authenticCue: "Dibeli dari Shopee Official Store, Lazada Official Store, atau WhatsApp Concierge resmi Pinck Smile Indonesia.",
-    warningCue: "Harga jauh di bawah standar resmi, penjual tidak jelas identitasnya, atau paket dikirim tanpa segel utuh.",
+    authenticCue:
+      "Dibeli dari Shopee Official Store, Lazada Official Store, atau WhatsApp Concierge resmi Pinck Smile Indonesia.",
+    warningCue:
+      "Harga jauh di bawah standar resmi, penjual tidak jelas identitasnya, atau paket dikirim tanpa segel utuh.",
   },
 ];
 
@@ -116,13 +127,13 @@ const ritualSteps = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#FBF9FA" />
+    <meta name="theme-color" content="#f5b9df" />
     <meta name="robots" content="index, follow" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -159,9 +170,167 @@ const ritualSteps = [
       fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
+
+    <style>
+      .po-page {
+        --pink: #f5b9df;
+        --pink-soft: #fff1f9;
+        --pink-pale: #fde4f3;
+        --rose: #8a4d72;
+        --rose-dark: #63344f;
+        --ink: #2d2430;
+        --muted: #6f5e6d;
+        --line: #f0d5e5;
+        --shadow: 0 14px 36px rgba(112, 55, 91, 0.09);
+        font-family: "Plus Jakarta Sans", "Inter Variable", system-ui, -apple-system, sans-serif;
+        background-color: #fff8fc;
+        color: var(--ink);
+      }
+
+      .po-shell {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--pink-soft);
+        box-shadow: 0 0 40px rgba(99, 52, 79, 0.07);
+      }
+
+      .po-topbar {
+        background: var(--pink);
+        color: #5b2b47;
+        text-align: center;
+        padding: 12px 16px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 800;
+        text-transform: uppercase;
+        border-radius: 0 0 22px 22px;
+      }
+
+      .po-hero {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .po-hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 300px;
+        height: 300px;
+        border-radius: 9999px;
+        background: linear-gradient(145deg, #fbd2ed, #f9e7f4);
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0.78;
+        pointer-events: none;
+      }
+
+      .po-card {
+        background: #ffffff;
+        border: 1px solid #f4dce9;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .po-facts-table {
+        border-top: 4px solid #1e171f;
+        border-bottom: 4px solid #1e171f;
+      }
+
+      .po-facts-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid #e6dce3;
+        font-size: 13px;
+      }
+
+      .po-facts-row.is-head {
+        font-weight: 800;
+        border-bottom: 2px solid #1e171f;
+        font-size: 11.5px;
+      }
+
+      .po-facts-row:last-child {
+        border-bottom: 0;
+      }
+
+      .po-qr-placeholder {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto;
+        background:
+          repeating-linear-gradient(0deg, #1d161e 0 4px, #ffffff 4px 8px),
+          repeating-linear-gradient(90deg, #1d161e 0 4px, #ffffff 4px 8px);
+        background-blend-mode: multiply;
+        border: 7px solid #ffffff;
+        outline: 1px solid #e2d4de;
+        border-radius: 10px;
+        position: relative;
+      }
+
+      .po-qr-placeholder::after {
+        content: "QR";
+        position: absolute;
+        inset: 28px;
+        background: #ffffff;
+        color: #1d161e;
+        font-size: 12px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        border-radius: 4px;
+      }
+
+      .po-barcode {
+        height: 58px;
+        margin: 10px auto 8px;
+        max-width: 190px;
+        background: repeating-linear-gradient(
+          90deg,
+          #1d161e 0 2px,
+          #fff 2px 4px,
+          #1d161e 4px 5px,
+          #fff 5px 8px,
+          #1d161e 8px 12px,
+          #fff 12px 15px
+        );
+        border: 4px solid #fff;
+        border-radius: 6px;
+      }
+
+      .po-mobile-cta {
+        position: fixed;
+        z-index: 30;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+      }
+
+      .po-scroller {
+        scrollbar-width: none;
+      }
+
+      .po-scroller::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
   </head>
 
-  <body class="min-h-screen flex flex-col bg-[#FBF9FA] text-[#29242A] antialiased selection:bg-[#FFE5F7] selection:text-[#29242A]">
+  <body class="po-page min-h-screen antialiased selection:bg-[#FFE5F7] selection:text-[#2D2430]">
     <noscript>
       <img
         height="1"
@@ -172,84 +341,103 @@ const ritualSteps = [
       />
     </noscript>
 
-    <!-- ===================================================================== -->
-    <!-- BLOK 1: HEADER & STATUS VERIFIKASI (PALING ATAS)                      -->
-    <!-- ===================================================================== -->
-    <header class="bg-white border-b border-[#EFE3EA]">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
-        <a href="/" class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6759B] rounded-lg">
+    <div class="po-shell min-h-screen flex flex-col">
+      <!-- Top Curved Announcement Strip (from attached mobile HTML) -->
+      <div class="po-topbar">Prioritize Women's Smile</div>
+
+      <!-- Compact Mobile-First Header -->
+      <header class="px-4 sm:px-7 pt-3 pb-2 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A4D72] rounded-lg"
+          aria-label="Beranda Pinck Smile"
+        >
           <img
             src="/pinck-smile-logo.svg"
             alt="PINCK SMILE"
-            class="h-9 sm:h-10 w-auto object-contain"
-            width="135"
-            height="40"
+            class="h-9 w-auto object-contain"
+            width="126"
+            height="36"
           />
         </a>
 
         <a
           href="/products"
-          class="text-sm font-medium text-[#5C5359] hover:text-[#29242A] transition-colors whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center">
-          Katalog Resmi
+          class="text-xs sm:text-sm font-semibold text-[#63344F] hover:text-[#2D2430] transition-colors whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center"
+        >
+          Katalog Resmi →
         </a>
-      </div>
-    </header>
+      </header>
 
-    <main class="flex-grow">
-      <!-- Verification Hero & Batch Card -->
-      <section class="bg-white border-b border-[#EFE3EA] pt-8 pb-12 sm:pt-12 sm:pb-16">
-        <div class="max-w-5xl mx-auto px-5 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <!-- Left / Main Verification Statement -->
-            <div class="lg:col-span-7 space-y-5">
-              <!-- Soft Green Verification Status Indicator (Centered on small screens, clean start on desktop) -->
-              <div class="flex justify-center lg:justify-start">
-                <div class="inline-flex items-center gap-2 bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
-                  <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                  <span>Terverifikasi melalui QR Resmi</span>
+      <main class="flex-grow pb-24">
+        <!-- =================================================================== -->
+        <!-- BLOK 1: HERO & STATUS VERIFIKASI QR (Kolaborasi Mobile-First)       -->
+        <!-- =================================================================== -->
+        <section class="po-hero px-4 sm:px-7 pt-4 pb-6 text-center" id="brand">
+          <!-- Soft Green QR Verification Status -->
+          <div class="flex justify-center">
+            <div class="inline-flex items-center gap-2 bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] px-4 py-2 rounded-full text-xs font-semibold shadow-xs">
+              <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>Terverifikasi melalui QR Resmi</span>
+            </div>
+          </div>
+
+          <p class="mt-4 text-[11px] font-bold tracking-[0.14em] uppercase text-[#8A4D72]">
+            Botanical Drops · Netto 15 ml · Women's Wellness
+          </p>
+
+          <h1 class="mt-2 font-serif text-[26px] sm:text-[34px] font-semibold text-[#63344F] leading-[1.2] text-balance">
+            Kamu baru saja memindai QR resmi kami. Tenang, langkahmu sudah tepat.
+          </h1>
+
+          <p class="mt-3 max-w-md mx-auto text-[13.5px] sm:text-[14.5px] text-[#6F5E6D] leading-relaxed">
+            Halaman ini kami siapkan supaya kamu bisa memastikan keaslian produk di tanganmu sekaligus melihat informasi komposisi, petunjuk, dan perhatian penggunaan.
+          </p>
+
+          <!-- Kotak Info Verifikasi + Foto Acuan Kemasan Asli -->
+          <div class="po-card mt-6 p-4 sm:p-6 text-left space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- Bright Packaging Reference Photo -->
+              <div class="sm:col-span-5">
+                <div class="aspect-square w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden bg-[#FFF7FB] border border-[#F0D5E5]">
+                  <img
+                    id="active-variant-img"
+                    src={variantReferences[0].image}
+                    alt={variantReferences[0].alt}
+                    referrerPolicy="no-referrer"
+                    class="w-full h-full object-cover transition-opacity duration-200"
+                    fetchpriority="high"
+                  />
                 </div>
               </div>
 
-              <h1 class="font-serif text-[28px] sm:text-4xl lg:text-[42px] font-semibold text-[#29242A] leading-[1.2] text-balance text-center lg:text-left">
-                Kamu baru saja memindai QR resmi kami. Tenang, langkahmu sudah tepat.
-              </h1>
-
-              <p class="text-[15px] sm:text-base text-[#5C5359] leading-relaxed max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-                Halaman ini kami siapkan supaya kamu bisa memastikan keaslian produk di tanganmu sekaligus tahu cara terbaik menikmatinya.
-              </p>
-
-              <!-- Kotak Info Verifikasi (Batch / Varian) -->
-              <div class="bg-[#FBF9FA] border border-[#E8D8E2] rounded-2xl p-5 sm:p-6 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3.5 border-b border-[#EFE3EA]">
-                  <span class="text-xs font-medium text-[#756B72]">Status Verifikasi</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#065F46]">
-                    <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path
-                        fill-rule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span>Terverifikasi melalui QR Resmi</span>
-                  </span>
+              <!-- Status & Batch Info -->
+              <div class="sm:col-span-7 space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#F0D5E5]">
+                  <span class="text-xs font-medium text-[#6F5E6D]">Status</span>
+                  <span class="text-xs font-bold text-[#065F46]">Terverifikasi QR Resmi</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <span class="text-xs font-medium text-[#756B72] block">Varian / Batch</span>
-                  <p id="active-variant-batch" class="text-sm sm:text-base font-semibold text-[#29242A] tabular-nums">
+                <div>
+                  <span class="text-[11px] font-medium text-[#6F5E6D] block">Varian / Kode Batch</span>
+                  <p id="active-variant-batch" class="text-sm sm:text-[15px] font-bold text-[#2D2430] tabular-nums mt-0.5">
                     {variantReferences[0].fullName} • {variantReferences[0].batch}
                   </p>
                 </div>
 
-                <!-- Variant Switcher so buyer can match the exact item in hand -->
+                <p id="active-variant-note" class="text-xs text-[#6F5E6D] leading-relaxed">
+                  {variantReferences[0].highlight}
+                </p>
+
+                <!-- Variant Switcher -->
                 <div class="pt-1">
-                  <span class="text-xs text-[#756B72] block mb-2">Pilih varian yang sedang kamu pegang:</span>
+                  <span class="text-[11px] text-[#6F5E6D] block mb-2">Pilih varian di tanganmu:</span>
                   <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih varian produk">
                     {variantReferences.map((item, idx) => (
                       <button
@@ -263,89 +451,69 @@ const ritualSteps = [
                         data-variant-image={item.image}
                         data-variant-alt={item.alt}
                         data-variant-highlight={item.highlight}
-                        class={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                        class={`min-h-[38px] px-3 py-1.5 rounded-xl text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                           idx === 0
-                            ? "bg-[#29242A] text-white border-[#29242A]"
-                            : "bg-white text-[#5C5359] border-[#E8D8E2] hover:text-[#29242A] hover:border-[#C6759B]"
-                        }`}>
+                            ? "bg-[#63344F] text-white border-[#63344F]"
+                            : "bg-[#FFF7FB] text-[#63344F] border-[#F0D5E5] hover:border-[#8A4D72]"
+                        }`}
+                      >
                         {item.label}
                       </button>
                     ))}
                   </div>
                 </div>
-
-                <p class="pt-3.5 border-t border-[#EFE3EA] text-xs sm:text-[13px] text-[#5C5359] leading-relaxed">
-                  <strong class="text-[#29242A]">Catatan:</strong> Jika kode ini muncul di kemasan yang tidak tersegel atau terlihat janggal, segera hubungi tim resmi kami di bawah.
-                </p>
               </div>
             </div>
 
-            <!-- Right / Bright Packaging Reference Card for Immediate Physical Comparison -->
-            <div class="lg:col-span-5">
-              <div class="bg-[#FFF7FB] border border-[#F0D5E4] rounded-2xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-[#9C4E74]">Foto Acuan Kemasan Asli</span>
-                  <span class="text-xs text-[#756B72]">Cahaya terang</span>
-                </div>
-
-                <div class="aspect-square w-full rounded-xl overflow-hidden bg-white border border-[#F0E6ED]">
-                  <img
-                    id="active-variant-img"
-                    src={variantReferences[0].image}
-                    alt={variantReferences[0].alt}
-                    referrerPolicy="no-referrer"
-                    class="w-full h-full object-cover transition-opacity duration-200"
-                    fetchpriority="high"
-                  />
-                </div>
-
-                <p id="active-variant-note" class="text-xs sm:text-[13px] text-[#5C5359] leading-relaxed">
-                  {variantReferences[0].highlight}
-                </p>
-              </div>
-            </div>
+            <p class="pt-3 border-t border-[#F0D5E5] text-xs text-[#6F5E6D] leading-relaxed">
+              <strong class="text-[#2D2430]">Catatan:</strong> Jika kode ini muncul di kemasan yang tidak tersegel atau terlihat janggal, segera hubungi tim resmi kami di bawah.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ===================================================================== -->
-      <!-- BLOK 2: PANDUAN CEK FISIK ("ASLI VS. PALSU")                         -->
-      <!-- ===================================================================== -->
-      <section class="py-12 sm:py-16 bg-[#FBF9FA]" id="panduan-cek-fisik">
-        <div class="max-w-5xl mx-auto px-5 sm:px-8">
-          <div class="max-w-xl mb-6 sm:mb-8 space-y-2">
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
+        <!-- =================================================================== -->
+        <!-- BLOK 2: PANDUAN CEK FISIK (1-line title, 2-line desc + popup)       -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-5" id="panduan-cek-fisik">
+          <div class="mb-4">
+            <span class="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A06288]">
+              Asli vs. Palsu
+            </span>
+            <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug mt-1 text-balance">
               Cek 3 hal ini di kemasan yang kamu pegang
             </h2>
-            <p class="text-sm text-[#5C5359] leading-relaxed">
+            <p class="text-[13px] text-[#6F5E6D] mt-1 leading-relaxed">
               Geser ke samping di ponsel atau periksa satu per satu sambil membandingkannya dengan kemasan di tanganmu.
             </p>
           </div>
 
-          <!-- Quick Jump Pills/Tabs on Mobile for effortless 1-thumb switching -->
-          <div class="flex md:hidden items-center gap-1.5 p-1 bg-[#F2E9EE] rounded-xl mb-4" aria-label="Navigasi poin cek fisik">
+          <!-- Mobile Quick-Jump Tabs -->
+          <div class="flex sm:hidden items-center gap-1.5 p-1 bg-[#FDE4F3] rounded-xl mb-3" aria-label="Navigasi poin cek fisik">
             {checkGuides.map((guide, i) => (
               <button
                 type="button"
                 data-scroll-card={guide.number}
-                class={`flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  i === 0 ? "bg-white text-[#29242A] shadow-xs" : "text-[#5C5359]"
-                }`}>
+                class={`flex-1 min-h-[42px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  i === 0 ? "bg-white text-[#63344F] shadow-xs" : "text-[#8A4D72]"
+                }`}
+              >
                 Poin {guide.number}
               </button>
             ))}
           </div>
 
-          <!-- 3 Thumb-Scrollable Cards on Mobile -> Balanced 3-Column Grid on Desktop -->
+          <!-- Thumb-Scrollable Cards on Mobile -> 3-Column Grid on Tablet/Desktop -->
           <div
             id="check-cards-scroller"
-            class="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0">
+            class="po-scroller flex sm:grid sm:grid-cols-3 gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
+          >
             {checkGuides.map((item) => (
               <article
                 id={`cek-poin-${item.number}`}
                 data-check-card={item.number}
-                class="w-[84%] sm:w-[68%] md:w-auto shrink-0 snap-center bg-white border border-[#EDE0E8] rounded-2xl overflow-hidden flex flex-col hover:border-[#D98AAF] transition-colors">
-                <div class="aspect-[4/3] w-full bg-[#FFF7FB] overflow-hidden border-b border-[#F3E9EF]">
+                class="w-[82%] sm:w-auto shrink-0 snap-center bg-white border border-[#F0D5E5] rounded-2xl overflow-hidden flex flex-col shadow-[0_8px_24px_rgba(112,55,91,0.06)]"
+              >
+                <div class="aspect-[4/3] w-full bg-[#FFF7FB] overflow-hidden border-b border-[#F4DCE9]">
                   <img
                     src={item.photo}
                     alt={item.photoAlt}
@@ -355,185 +523,379 @@ const ritualSteps = [
                   />
                 </div>
 
-                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div class="space-y-1.5 min-w-0">
-                    <div class="flex items-center gap-2 text-xs text-[#9C4E74] font-semibold truncate">
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#8A4D72] truncate">
                       <span class="tabular-nums shrink-0">Poin {item.number}</span>
                       <span aria-hidden="true">·</span>
-                      <span class="text-[#756B72] font-normal truncate">{item.photoNote}</span>
+                      <span class="font-normal text-[#6F5E6D] truncate">{item.photoNote}</span>
                     </div>
                     <h3
                       title={item.title}
-                      class="font-serif text-[16px] sm:text-[17px] font-semibold text-[#29242A] leading-snug truncate">
+                      class="font-serif text-[16px] font-semibold text-[#2D2430] leading-snug truncate"
+                    >
                       {item.title}
                     </h3>
-                    <p class="text-sm text-[#5C5359] leading-relaxed line-clamp-2">
+                    <p class="text-[12.5px] text-[#6F5E6D] leading-relaxed line-clamp-2">
                       {item.body}
                     </p>
                   </div>
 
-                  <div class="pt-1">
-                    <button
-                      type="button"
-                      data-open-detail
-                      data-detail-number={item.number}
-                      data-detail-title={item.title}
-                      data-detail-body={item.body}
-                      data-detail-photo={item.photo}
-                      data-detail-alt={item.photoAlt}
-                      data-detail-note={item.photoNote}
-                      data-detail-authentic={item.authenticCue}
-                      data-detail-warning={item.warningCue}
-                      class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg bg-[#FFF7FB] hover:bg-[#FFE5F7] border border-[#F0D5E4] text-xs font-semibold text-[#9C4E74] hover:text-[#29242A] transition-colors cursor-pointer whitespace-nowrap">
-                      <span>Lihat detail lengkap</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    data-open-detail
+                    data-detail-number={item.number}
+                    data-detail-title={item.title}
+                    data-detail-body={item.body}
+                    data-detail-photo={item.photo}
+                    data-detail-alt={item.photoAlt}
+                    data-detail-note={item.photoNote}
+                    data-detail-authentic={item.authenticCue}
+                    data-detail-warning={item.warningCue}
+                    class="inline-flex items-center justify-center gap-1.5 min-h-[40px] w-full px-3 py-2 rounded-xl bg-[#FFF1F9] hover:bg-[#FDE4F3] border border-[#F0D5E5] text-xs font-semibold text-[#63344F] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Lihat detail</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ===================================================================== -->
-      <!-- BLOK 3: TOMBOL BANTUAN CEPAT & TOKO RESMI                            -->
-      <!-- ===================================================================== -->
-      <section class="py-12 sm:py-16 bg-white border-y border-[#EFE3EA]" id="bantuan-resmi">
-        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
-          <div class="space-y-2.5">
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
-              Masih ragu atau ingin belanja lagi dengan tenang?
-            </h2>
-            <p class="text-sm sm:text-[15px] text-[#5C5359] leading-relaxed max-w-xl mx-auto">
-              Kirim foto kemasan dan kode QR-nya ke tim resmi kami untuk dibantu pengecekan manual, atau belanja ulang langsung melalui toko resmi.
+        <!-- =================================================================== -->
+        <!-- BLOK 3: SUPPLEMENT FACTS (dari file HTML kamu)                      -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-5" id="facts">
+          <span class="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A06288]">
+            Product Information
+          </span>
+          <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug mt-1 mb-3.5">
+            Supplement Facts
+          </h2>
+
+          <article class="po-card p-5 sm:p-6">
+            <div class="mb-3">
+              <h3 class="text-lg font-extrabold text-[#1E171F]">Supplement Facts</h3>
+              <p class="text-xs text-[#6F5E6D] mt-0.5 tabular-nums">Serving Size: 2 ml</p>
+              <p class="text-xs text-[#6F5E6D] tabular-nums">Serving per container: 7,5</p>
+            </div>
+
+            <div class="po-facts-table">
+              <div class="po-facts-row is-head">
+                <span>Amount Per Serving</span>
+                <span>% DV for 18+ Years</span>
+              </div>
+              <div class="po-facts-row">
+                <strong class="text-[#1E171F]">Proprietary Blend</strong>
+                <strong class="text-[#1E171F] tabular-nums">0.30 g (300 mg)</strong>
+              </div>
+            </div>
+
+            <p class="font-bold text-[13px] text-[#2D2430] mt-3.5 mb-1.5">Proprietary Blend</p>
+            <p class="text-[12.5px] sm:text-[13px] leading-[1.7] text-[#403640]">
+              Apple Peptides, L-Arginine, Piper Extract, Ginkgo Extract, Damiana Leaf Extract, Maca Root Extract, Ginseng Extract, Natural Aphro Essence, GABA, Shilajit, Food Grade Sweetener, Natural Flavor, dan Potassium Sorbate.
             </p>
+            <p class="text-xs font-bold text-[#2D2430] mt-3">
+              Daily Value (DV) not established
+            </p>
+            <p class="text-[11.5px] text-[#6F5E6D] mt-2.5 leading-relaxed">
+              Informasi komposisi ditampilkan sesuai desain label produk yang diberikan. Pastikan detail bahan dan takaran telah dikonfirmasi dengan kemasan fisik resmi serta produsen.
+            </p>
+          </article>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOK 4: DIRECTIONS & WARNINGS/CAUTION (dari file HTML kamu)         -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-4 space-y-4" id="directions">
+          <div>
+            <span class="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A06288]">
+              How to Use
+            </span>
+            <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug mt-1 mb-3">
+              Directions
+            </h2>
+
+            <article class="po-card p-5 sm:p-6 space-y-3.5">
+              <div>
+                <h3 class="text-base font-bold text-[#63344F]">Petunjuk Penggunaan</h3>
+                <p class="text-xs text-[#6F5E6D] mt-0.5">Ikuti instruksi penggunaan resmi pada kemasan</p>
+              </div>
+              <p class="text-[13px] text-[#51404E] leading-relaxed">
+                Please follow the recommended usage instructions provided with the product.
+              </p>
+              <div class="rounded-xl bg-[#FFF7FB] border border-[#F0D5E5] p-3.5 text-xs text-[#63485A] leading-relaxed">
+                <strong class="text-[#63344F]">Catatan:</strong> Halaman ini tidak menggantikan petunjuk penggunaan resmi yang tercantum pada kemasan produk.
+              </div>
+            </article>
           </div>
 
-          <!-- Two Wide, Thumb-Friendly Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-3.5 max-w-2xl mx-auto">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 min-h-[54px] px-6 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm sm:text-[15px] transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]">
-              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
-              </svg>
-              <span>Tanya &amp; Verifikasi ke Tim Resmi</span>
-            </a>
+          <div id="warnings" class="pt-2">
+            <span class="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A06288]">
+              Safety &amp; Care
+            </span>
+            <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug mt-1 mb-3">
+              Warnings &amp; Caution
+            </h2>
 
-            <a
-              href="/products"
-              class="flex-1 min-h-[54px] px-6 py-3.5 rounded-xl bg-[#29242A] hover:bg-[#3F3741] text-white font-semibold text-sm sm:text-[15px] transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#29242A]">
-              <span>Kunjungi Toko Resmi Kami</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <article class="po-card p-5 sm:p-6 space-y-4">
+              <div class="rounded-xl bg-[#FFF7FB] border border-[#E8C5D9] p-4 text-[12.5px] text-[#5B4052] leading-relaxed">
+                <strong class="text-[#63344F] block mb-1">Warnings</strong>
+                Not intended for use by pregnant or breastfeeding women. Not recommended for individuals with severe heart disease. Discontinue use if any uncomfortable reaction occurs. Store in a cool, dry place and keep away from direct sunlight.
+              </div>
+
+              <ul class="space-y-2 text-[12.5px] text-[#51404E]">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#8A4D72] font-bold" aria-hidden="true">·</span>
+                  <span>Simpan di tempat sejuk dan kering.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#8A4D72] font-bold" aria-hidden="true">·</span>
+                  <span>Jauhkan dari sinar matahari langsung.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#8A4D72] font-bold" aria-hidden="true">·</span>
+                  <span>Simpan di luar jangkauan anak-anak.</span>
+                </li>
+              </ul>
+
+              <div class="pt-4 border-t border-[#F0D5E5] space-y-1.5">
+                <h3 class="text-sm font-bold text-[#63344F]">Caution</h3>
+                <p class="text-[12.5px] text-[#51404E] leading-relaxed">
+                  Read the product instructions before use. Discontinue use if any unwanted reaction occurs.
+                </p>
+              </div>
+            </article>
           </div>
+        </section>
 
-          <!-- Quiet Official Marketplace Links -->
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-[13px] text-[#756B72]">
-            <span>Marketplace Resmi:</span>
-            <a
-              href={shopeeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[#D94326] hover:underline underline-offset-4 py-1">
-              Shopee Official Store ↗
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href={lazadaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[#0F146D] hover:underline underline-offset-4 py-1">
-              Lazada Official Store ↗
-            </a>
+        <!-- =================================================================== -->
+        <!-- BLOK 5: KODE PRODUK, QR & BARCODE (dari file HTML kamu)             -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-5" id="authenticity">
+          <span class="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A06288]">
+            Product Identification
+          </span>
+          <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug mt-1 mb-3">
+            Identifikasi &amp; Keaslian Produk
+          </h2>
+
+          <article class="po-card p-4 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="rounded-2xl border border-[#F0D5E5] bg-[#FFF8FC] p-4 text-center">
+                <h3 class="text-xs font-semibold text-[#63344F] mb-3">Scan untuk informasi produk</h3>
+                <div class="po-qr-placeholder" aria-label="Ilustrasi posisi QR code pada kemasan"></div>
+                <p class="text-[11px] text-[#6F5E6D] mt-2.5">Gunakan QR asli yang tercetak pada kemasan produk</p>
+              </div>
+
+              <div class="rounded-2xl border border-[#F0D5E5] bg-[#FFF8FC] p-4 text-center flex flex-col justify-center">
+                <h3 class="text-xs font-semibold text-[#63344F] mb-2">Kode Produk &amp; Kedaluwarsa</h3>
+                <p class="text-xs font-extrabold tracking-[0.14em] text-[#2D2430] tabular-nums">
+                  EX-23122028
+                </p>
+                <div class="po-barcode" aria-label="Ilustrasi posisi barcode pada kemasan"></div>
+                <p class="text-xs font-extrabold tracking-[0.14em] text-[#2D2430] tabular-nums">
+                  123618&nbsp;&nbsp;020159
+                </p>
+                <p class="text-[11px] text-[#6F5E6D] mt-2">Contoh acuan posisi kode &amp; barcode label</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOK 6: BANTUAN CEPAT & TOKO RESMI                                  -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-5" id="bantuan-resmi">
+          <div class="po-card p-5 sm:p-7 text-center space-y-5">
+            <div class="space-y-2">
+              <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug text-balance">
+                Masih ragu atau ingin belanja lagi dengan tenang?
+              </h2>
+              <p class="text-[13px] sm:text-sm text-[#6F5E6D] leading-relaxed max-w-md mx-auto">
+                Kirim foto kemasan dan kode QR-nya ke tim resmi kami untuk dibantu pengecekan manual, atau belanja ulang langsung melalui toko resmi.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full min-h-[52px] px-5 py-3 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm"
+              >
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                </svg>
+                <span>Tanya &amp; Verifikasi ke Tim Resmi</span>
+              </a>
+
+              <a
+                href="/products"
+                class="w-full min-h-[50px] px-5 py-3 rounded-2xl bg-[#63344F] hover:bg-[#4E273E] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <span>Kunjungi Toko Resmi Kami</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#6F5E6D]">
+              <span>Marketplace Resmi:</span>
+              <a
+                href={shopeeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-[#C83B1F] hover:underline underline-offset-4 py-1"
+              >
+                Shopee Official Store ↗
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={lazadaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-[#0F146D] hover:underline underline-offset-4 py-1"
+              >
+                Lazada Official Store ↗
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ===================================================================== -->
-      <!-- BLOK 4: RITUAL PENGGUNAAN & CERITA HANGAT (PENUTUP)                   -->
-      <!-- ===================================================================== -->
-      <section class="py-14 sm:py-20 bg-[#FFF7FB]" id="ritual-penggunaan">
-        <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
-          <div class="max-w-2xl mx-auto text-center space-y-4">
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#29242A] leading-snug text-balance">
+        <!-- =================================================================== -->
+        <!-- BLOK 7: RITUAL PENGGUNAAN & CERITA HANGAT                           -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 py-5" id="ritual-penggunaan">
+          <div class="text-center max-w-lg mx-auto space-y-2.5 mb-5">
+            <h2 class="font-serif text-[22px] sm:text-[26px] font-semibold text-[#63344F] leading-snug text-balance">
               Jadikan momen ini jeda kecil yang menyenangkan buat dirimu
             </h2>
-            <p class="text-[15px] sm:text-base text-[#5C5359] leading-[1.75]">
-              Bagi kami, produk ini bukan sekadar barang yang kamu beli—tapi bagian dari waktu rehat dan rasa percaya dirimu sehari-hari. Gunakan sesuai anjuran di kemasan, nikmati prosesnya pelan-pelan, dan biarkan dirimu merasa lebih baik setelahnya.
+            <p class="text-[13px] sm:text-sm text-[#6F5E6D] leading-relaxed">
+              Bagi kami, produk ini bukan sekadar barang yang kamu beli—tapi bagian dari waktu rehat dan rasa percaya dirimu sehari-hari.
             </p>
           </div>
 
-          <!-- Poin Ritual Pemakaian Singkat -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {ritualSteps.map((item) => (
-              <div class="bg-white border border-[#F0D5E4] rounded-2xl p-6 space-y-2">
-                <span class="text-xs font-semibold text-[#B85D8E] tabular-nums block">
+              <div class="po-card p-5 space-y-1.5">
+                <span class="text-[11px] font-bold text-[#8A4D72] tabular-nums block">
                   Langkah {item.step}
                 </span>
-                <h3 class="font-serif text-lg font-semibold text-[#29242A]">
+                <h3 class="font-serif text-[16px] font-semibold text-[#2D2430]">
                   {item.title}
                 </h3>
-                <p class="text-sm text-[#5C5359] leading-relaxed">
+                <p class="text-[12.5px] text-[#6F5E6D] leading-relaxed">
                   {item.text}
                 </p>
               </div>
             ))}
           </div>
 
-          <!-- Personal Closing Line -->
-          <div class="pt-6 border-t border-[#EFE3EA] text-center max-w-xl mx-auto">
-            <p class="font-serif italic text-base sm:text-lg text-[#29242A] leading-relaxed">
-              “Terima kasih sudah memilih yang asli dan menjaga standar kualitas bersama kami.”
+          <p class="mt-6 text-center font-serif italic text-[15px] text-[#63344F] leading-relaxed max-w-md mx-auto">
+            “Terima kasih sudah memilih yang asli dan menjaga standar kualitas bersama kami.”
+          </p>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOK 8: CUSTOMER SUPPORT CARD (dari file HTML kamu)                 -->
+        <!-- =================================================================== -->
+        <section class="px-4 sm:px-7 pt-3 pb-6" id="support">
+          <div class="rounded-3xl bg-[#63344F] text-white p-6 space-y-2 shadow-[0_14px_34px_rgba(99,52,79,0.2)]">
+            <h3 class="font-serif text-xl font-semibold text-white">Customer Support</h3>
+            <p class="text-xs sm:text-[13px] text-[#F8E6F1] break-words">
+              Official Website:{" "}
+              <a href={`${siteUrl}/`} class="font-semibold underline underline-offset-4 hover:text-white">
+                pinck-smile.pincksmile.workers.dev
+              </a>
+            </p>
+            <p class="text-xs sm:text-[13px] text-[#F8E6F1] break-words">
+              Customer Service:{" "}
+              <a href="mailto:pincksmile@gmail.com" class="font-semibold underline underline-offset-4 hover:text-white">
+                pincksmile@gmail.com
+              </a>
+            </p>
+            <p class="text-xs sm:text-[13px] text-[#F8E6F1]">
+              WhatsApp Resmi:{" "}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold underline underline-offset-4 hover:text-white"
+              >
+                +62 889-8087-4055
+              </a>
+            </p>
+            <p class="pt-2 text-[11px] text-[#F0D5E5] leading-relaxed">
+              Untuk pertanyaan seputar produk, verifikasi kemasan, atau informasi label, silakan hubungi layanan pelanggan resmi kami.
             </p>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <!-- Quiet Minimal Footer -->
-    <footer class="bg-white border-t border-[#EFE3EA] py-6 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#756B72]">
-        <p>© {new Date().getFullYear()} PINCK SMILE Indonesia. Produk Original Resmi.</p>
-        <div class="flex items-center gap-5">
-          <a href="/" class="hover:text-[#29242A] transition-colors">Beranda</a>
-          <a href="/products" class="hover:text-[#29242A] transition-colors">Katalog Produk</a>
-          <a href="/contact" class="hover:text-[#29242A] transition-colors">Hubungi CS</a>
+        <!-- Quiet Minimal Footer -->
+        <footer class="px-5 pt-2 pb-6 text-center text-[11px] text-[#7D6474] space-y-2">
+          <p>
+            Pinck Smile · Prioritize Women's Smile
+          </p>
+          <p class="text-[10.5px]">
+            Informasi produk mengacu pada desain label resmi &amp; verifikasi fisik kemasan.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 pt-1 text-[11px] font-medium">
+            <a href="/" class="hover:text-[#63344F] underline underline-offset-4">Beranda</a>
+            <a href="/products" class="hover:text-[#63344F] underline underline-offset-4">Katalog Produk</a>
+            <a href="/contact" class="hover:text-[#63344F] underline underline-offset-4">Hubungi CS</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Sticky Mobile Bottom CTA Bar (dari file HTML kamu) -->
+    <div class="po-mobile-cta">
+      <div class="max-w-[720px] mx-auto flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold text-[#63344F] truncate">
+            Pinck Smile Botanical Drops
+          </p>
+          <p class="text-[10.5px] text-[#6F5E6D] truncate">
+            Netto 15 ml · Verifikasi &amp; info produk
+          </p>
         </div>
+        <a
+          href="#facts"
+          class="shrink-0 bg-[#63344F] hover:bg-[#4E273E] text-white rounded-full px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors min-h-[42px] inline-flex items-center"
+        >
+          Detail Produk ↓
+        </a>
       </div>
-    </footer>
+    </div>
 
     <!-- Detail Popup Modal for Physical Check Guides -->
     <div
       id="check-detail-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#29242A]/55 backdrop-blur-xs"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2D2430]/55 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-detail-title">
-      <div
-        id="check-detail-backdrop"
-        class="absolute inset-0"
-        aria-hidden="true"></div>
+      aria-labelledby="modal-detail-title"
+    >
+      <div id="check-detail-backdrop" class="absolute inset-0" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-3xl border border-[#EDE0E8] shadow-2xl">
-        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-[#EFE3EA] px-5 py-3.5 flex items-center justify-between gap-4">
-          <span id="modal-detail-kicker" class="text-xs font-semibold text-[#9C4E74] truncate">
+      <div class="relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-3xl border border-[#F0D5E5] shadow-2xl">
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-[#F0D5E5] px-5 py-3.5 flex items-center justify-between gap-4">
+          <span id="modal-detail-kicker" class="text-xs font-semibold text-[#8A4D72] truncate">
             Poin 01 · Acuan cetak &amp; segel tutup asli
           </span>
           <button
             type="button"
             id="modal-close-x"
             aria-label="Tutup popup detail"
-            class="min-w-[44px] min-h-[44px] -mr-2 rounded-full flex items-center justify-center text-[#5C5359] hover:text-[#29242A] hover:bg-[#FBF9FA] transition-colors cursor-pointer text-lg leading-none">
+            class="min-w-[44px] min-h-[44px] -mr-2 rounded-full flex items-center justify-center text-[#6F5E6D] hover:text-[#2D2430] hover:bg-[#FFF1F9] transition-colors cursor-pointer text-lg leading-none"
+          >
             ✕
           </button>
         </div>
 
-        <div class="p-5 sm:p-6 space-y-5">
-          <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFF7FB] border border-[#F0E6ED]">
+        <div class="p-5 space-y-4">
+          <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFF7FB] border border-[#F0D5E5]">
             <img
               id="modal-detail-img"
               src="/galery/pinck-smile-product.png"
@@ -543,23 +905,21 @@ const ritualSteps = [
             />
           </div>
 
-          <div class="space-y-2.5">
-            <h3 id="modal-detail-title" class="font-serif text-xl sm:text-2xl font-semibold text-[#29242A] leading-snug">
+          <div class="space-y-2">
+            <h3 id="modal-detail-title" class="font-serif text-xl font-semibold text-[#63344F] leading-snug">
               Segel &amp; Cetakan Kemasan
             </h3>
-            <p id="modal-detail-body" class="text-sm sm:text-[15px] text-[#5C5359] leading-relaxed">
-              Kemasan asli memiliki segel yang rapi, warna cetakan yang konsisten, serta tulisan yang tajam dan mudah dibaca tanpa bagian buram atau terkelupas.
-            </p>
+            <p id="modal-detail-body" class="text-sm text-[#51404E] leading-relaxed"></p>
           </div>
 
-          <div class="bg-[#FBF9FA] border border-[#EFE3EA] rounded-2xl p-4 space-y-3 text-xs sm:text-[13px] leading-relaxed">
+          <div class="bg-[#FFF8FC] border border-[#F0D5E5] rounded-2xl p-4 space-y-3 text-xs leading-relaxed">
             <div>
-              <span class="font-semibold text-[#065F46] block mb-0.5">Ciri Kemasan Asli</span>
-              <p id="modal-detail-authentic" class="text-[#5C5359]"></p>
+              <span class="font-bold text-[#065F46] block mb-0.5">Ciri Kemasan Asli</span>
+              <p id="modal-detail-authentic" class="text-[#51404E]"></p>
             </div>
-            <div class="pt-3 border-t border-[#EFE3EA]">
-              <span class="font-semibold text-[#991B1B] block mb-0.5">Hal yang Perlu Diwaspadai</span>
-              <p id="modal-detail-warning" class="text-[#5C5359]"></p>
+            <div class="pt-3 border-t border-[#F0D5E5]">
+              <span class="font-bold text-[#991B1B] block mb-0.5">Hal yang Perlu Diwaspadai</span>
+              <p id="modal-detail-warning" class="text-[#51404E]"></p>
             </div>
           </div>
 
@@ -568,13 +928,15 @@ const ritualSteps = [
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2">
+              class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2"
+            >
               <span>Tanya Tim Resmi (WhatsApp)</span>
             </a>
             <button
               type="button"
               id="modal-close-btn"
-              class="min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#FBF9FA] text-[#29242A] border border-[#E8D8E2] text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              class="min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#FFF1F9] text-[#63344F] border border-[#F0D5E5] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
               Tutup
             </button>
           </div>
@@ -584,7 +946,6 @@ const ritualSteps = [
 
     <script is:inline>
       (function () {
-        // Read optional ?varian= & ?batch= from QR code URL parameters
         var params = new URLSearchParams(window.location.search);
         var urlBatch = params.get("batch");
         var urlVarian = params.get("varian");
@@ -616,17 +977,12 @@ const ritualSteps = [
           variantButtons.forEach(function (b) {
             var isCurrent = b === btn;
             b.setAttribute("aria-selected", isCurrent ? "true" : "false");
-            if (isCurrent) {
-              b.className =
-                "min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-[#29242A] text-white border-[#29242A]";
-            } else {
-              b.className =
-                "min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-white text-[#5C5359] border-[#E8D8E2] hover:text-[#29242A] hover:border-[#C6759B]";
-            }
+            b.className = isCurrent
+              ? "min-h-[38px] px-3 py-1.5 rounded-xl text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-[#63344F] text-white border-[#63344F]"
+              : "min-h-[38px] px-3 py-1.5 rounded-xl text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border bg-[#FFF7FB] text-[#63344F] border-[#F0D5E5] hover:border-[#8A4D72]";
           });
         }
 
-        // Apply URL query parameters if QR contains ?varian= or ?batch=
         if (urlVarian) {
           var matched = Array.from(variantButtons).find(function (b) {
             var id = (b.getAttribute("data-variant-id") || "").toLowerCase();
@@ -655,13 +1011,9 @@ const ritualSteps = [
         function setActiveJumpTab(num) {
           jumpButtons.forEach(function (btn) {
             var isSelected = btn.getAttribute("data-scroll-card") === num;
-            if (isSelected) {
-              btn.className =
-                "flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap bg-white text-[#29242A] shadow-xs";
-            } else {
-              btn.className =
-                "flex-1 min-h-[44px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-[#5C5359]";
-            }
+            btn.className = isSelected
+              ? "flex-1 min-h-[42px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap bg-white text-[#63344F] shadow-xs"
+              : "flex-1 min-h-[42px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-[#8A4D72]";
           });
         }
 
@@ -709,6 +1061,7 @@ const ritualSteps = [
             { passive: true }
           );
         }
+
         // Detail Popup Modal Handlers
         var modal = document.getElementById("check-detail-modal");
         var modalBackdrop = document.getElementById("check-detail-backdrop");

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5b9df" />
+  <meta name="description" content="Pinck Smile Botanical Drops — Prioritize Women's Smile. Informasi produk, komposisi, petunjuk, dan perhatian penggunaan." />
+  <title>Pinck Smile | Prioritize Women's Smile</title>
+  <style>
+    :root{
+      --pink:#f5b9df; --pink-soft:#fff1f9; --pink-pale:#fde4f3;
+      --rose:#8a4d72; --rose-dark:#63344f; --ink:#2d2430;
+      --muted:#786675; --white:#fff; --line:#f0d5e5;
+      --shadow:0 14px 40px rgba(112,55,91,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:#fff8fc;color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.6;-webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    .page{width:100%;max-width:760px;margin:0 auto;overflow:hidden;background:var(--pink-soft)}
+    .topbar{
+      background:var(--pink);color:#fff;text-align:center;padding:13px 16px;
+      font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase;
+      border-radius:0 0 24px 24px;
+    }
+    .hero{padding:34px 22px 30px;text-align:center;position:relative;isolation:isolate}
+    .hero:before{
+      content:"";position:absolute;z-index:-1;width:330px;height:330px;border-radius:50%;
+      background:linear-gradient(145deg,#fbd2ed,#f9e7f4);top:20px;left:50%;transform:translateX(-50%);
+      opacity:.85;
+    }
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--rose);font-weight:800;text-transform:uppercase}
+    .brand{margin:10px 0 0;color:var(--rose-dark);font-family:Georgia,"Times New Roman",serif;font-style:italic;
+      font-weight:700;font-size:clamp(42px,13vw,72px);letter-spacing:-3px;line-height:1}
+    .brand span{display:block;font-family:Arial,sans-serif;font-style:normal;font-weight:900;
+      color:#e995b8;font-size:clamp(38px,12vw,64px);letter-spacing:4px;text-shadow:1px 2px #c77c9b}
+    .mood{font-weight:800;color:var(--rose);font-size:15px;margin-top:5px}
+    .hero-copy{max-width:360px;margin:24px auto 0;color:#72566a;font-size:14px}
+    .netto{margin:18px 0 0;color:var(--rose-dark);font-weight:800;font-size:18px}
+    .pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .pill{font-size:10px;font-weight:700;color:var(--rose);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+    .section{padding:10px 18px 22px}
+    .section-heading{margin:0 0 14px;font-size:22px;line-height:1.2;color:var(--rose-dark);letter-spacing:-.5px}
+    .section-heading small{display:block;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#b27699;margin-bottom:7px}
+    .card{background:#fff;border:1px solid #f4dce9;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+    .facts-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+    .facts-top h3{margin:0;font-size:19px;color:#171217}
+    .serving{font-size:12px;color:#665a65;margin:2px 0}
+    .facts-table{border-top:5px solid #171217;border-bottom:5px solid #171217;margin-top:12px}
+    .facts-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e6e0e5;font-size:12px}
+    .facts-row.head{font-weight:900;border-bottom:2px solid #171217;font-size:11px}
+    .facts-row:last-child{border-bottom:0}
+    .blend-title{font-weight:800;font-size:13px;margin:12px 0 6px}
+    .ingredients{font-size:12px;line-height:1.7;margin:0;color:#403640}
+    .dv{font-size:12px;font-weight:800;margin:9px 0 0}
+    .note{font-size:11px;color:var(--muted);margin-top:9px}
+    .icon-title{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+    .icon{width:40px;height:40px;border-radius:14px;background:var(--pink-pale);display:grid;place-items:center;color:var(--rose);font-size:20px;flex-shrink:0}
+    .icon-title h3{margin:0;font-size:16px;color:var(--rose-dark)}
+    .icon-title p{margin:0;font-size:11px;color:var(--muted)}
+    .usage-copy{font-size:13px;color:#5f4a5b;margin:0}
+    .warning{border-left:4px solid #bd6d9a;background:#fff7fb;padding:12px 13px;border-radius:0 13px 13px 0;font-size:12px;color:#6a4d60}
+    .warning strong{color:var(--rose-dark)}
+    .safety-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
+    .safety-list li{display:flex;gap:9px;font-size:12px;color:#604d5c}
+    .safety-list li:before{content:"•";font-weight:900;color:#bd6d9a;font-size:18px;line-height:1}
+    .auth{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+    .auth-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 10px;text-align:center}
+    .auth-item h4{font-size:11px;margin:0 0 10px;color:#665263}
+    .qr-placeholder{width:94px;height:94px;margin:auto;background:
+      repeating-linear-gradient(0deg,#111 0 4px,#fff 4px 8px),
+      repeating-linear-gradient(90deg,#111 0 4px,#fff 4px 8px);
+      border:8px solid #fff;outline:1px solid #ddd;position:relative}
+    .qr-placeholder:after{content:"QR";position:absolute;inset:30px;background:#fff;color:#111;font-size:14px;font-weight:900;display:grid;place-items:center}
+    .barcode{height:62px;margin:15px 0 8px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 12px,#fff 12px 15px);border:5px solid #fff}
+    .code{font-size:10px;letter-spacing:2px;font-weight:800}
+    .auth-note{font-size:10px;color:var(--muted);margin-top:10px;text-align:center}
+    .support{background:var(--rose-dark);color:#fff;border-radius:24px;padding:22px;margin:0 18px 24px}
+    .support h3{margin:0 0 9px;font-size:18px}
+    .support p{margin:5px 0;font-size:12px;color:#f8e6f1;overflow-wrap:anywhere}
+    .support a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .footer{text-align:center;padding:20px 20px 90px;color:#98758b;font-size:10px}
+    .mobile-cta{position:fixed;z-index:10;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+    .mobile-cta-inner{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cta-text{font-size:11px;color:var(--rose-dark);font-weight:800}
+    .cta-text span{display:block;font-size:9px;color:var(--muted);font-weight:500}
+    .cta-button{background:var(--rose-dark);color:#fff;border-radius:99px;padding:12px 18px;font-size:12px;font-weight:800;white-space:nowrap}
+    @media(min-width:600px){
+      .hero{padding-top:50px}.section{padding-left:28px;padding-right:28px}
+      .card{padding:24px}.hero-copy{font-size:15px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">Prioritize Women's Smile</header>
+
+    <section class="hero" id="brand">
+      <div class="eyebrow">Botanical Drops</div>
+      <div class="brand">Pinck <span>SMILE</span></div>
+      <div class="mood">Female Mood Booster</div>
+      <p class="hero-copy">A natural botanical blend designed to help refresh the body, support daily vitality, and promote a calm mood.</p>
+      <p class="netto">Netto : 15 ml</p>
+      <div class="pills">
+        <span class="pill">Botanical Drops</span>
+        <span class="pill">15 ml</span>
+        <span class="pill">Women’s Wellness</span>
+      </div>
+    </section>
+
+    <section class="section" id="facts">
+      <h2 class="section-heading"><small>Product Information</small>Supplement Facts</h2>
+      <article class="card">
+        <div class="facts-top">
+          <div>
+            <h3>Supplement Facts</h3>
+            <p class="serving">Serving Size : 2 ml</p>
+            <p class="serving">Serving per container : 7,5</p>
+          </div>
+        </div>
+        <div class="facts-table">
+          <div class="facts-row head"><span>Amount Per Serving</span><span>% DV for 18+ Years</span></div>
+          <div class="facts-row"><strong>Proprietary Blend</strong><strong>0.30 g (300 mg)</strong></div>
+        </div>
+        <p class="blend-title">Proprietary Blend</p>
+        <p class="ingredients">Apple Peptides, L-Arginine, Piper Extract, Ginkgo Extract, Damiana Leaf Extract, Maca Root Extract, Ginseng Extract, Natural Aphro Essence, GABA, Shilajit, Food Grade Sweetener, Natural Flavor, dan Potassium Sorbate.</p>
+        <p class="dv">Daily Value (DV) not established</p>
+        <p class="note">Informasi komposisi ditampilkan sesuai label produk. Pastikan detail bahan dan takaran telah dikonfirmasi oleh produsen sebelum dipublikasikan sebagai informasi resmi.</p>
+      </article>
+    </section>
+
+    <section class="section" id="directions">
+      <h2 class="section-heading"><small>How to Use</small>Directions</h2>
+      <article class="card">
+        <div class="icon-title">
+          <div class="icon">✧</div>
+          <div><h3>Petunjuk Penggunaan</h3><p>Ikuti instruksi penggunaan produk</p></div>
+        </div>
+        <p class="usage-copy">Please follow the recommended usage instructions provided with the product.</p>
+        <div class="warning" style="margin-top:15px"><strong>Catatan:</strong> Halaman ini tidak menggantikan petunjuk penggunaan resmi yang tercantum pada kemasan produk.</div>
+      </article>
+    </section>
+
+    <section class="section" id="warnings">
+      <h2 class="section-heading"><small>Safety & Care</small>Warnings & Caution</h2>
+      <article class="card">
+        <div class="warning"><strong>Warnings</strong><br>
+          Not intended for use by pregnant or breastfeeding women. Not recommended for individuals with severe heart disease. Discontinue use if any uncomfortable reaction occurs. Store in a cool, dry place and keep away from direct sunlight.
+        </div>
+        <ul class="safety-list">
+          <li>Simpan di tempat sejuk dan kering.</li>
+          <li>Jauhkan dari sinar matahari langsung.</li>
+          <li>Simpan di luar jangkauan anak-anak.</li>
+        </ul>
+        <div style="height:1px;background:var(--line);margin:16px 0"></div>
+        <div class="icon-title"><div class="icon">!</div><div><h3>Caution</h3><p>Perhatikan sebelum menggunakan</p></div></div>
+        <p class="usage-copy">Read the product instructions before use. Discontinue use if any unwanted reaction occurs.</p>
+      </article>
+    </section>
+
+    <section class="section" id="authenticity">
+      <h2 class="section-heading"><small>Product Identification</small>Keaslian Produk</h2>
+      <article class="card">
+        <div class="auth">
+          <div class="auth-item">
+            <h4>Scan untuk informasi produk</h4>
+            <!-- Ganti kotak contoh ini dengan QR asli yang mengarah ke URL resmi -->
+            <div class="qr-placeholder" aria-label="Contoh placeholder QR code"></div>
+            <div class="auth-note">QR asli perlu dipasang di sini</div>
+          </div>
+          <div class="auth-item">
+            <h4>Kode Produk</h4>
+            <div class="code">EX-23122028</div>
+            <!-- Visual barcode placeholder; gunakan file barcode asli untuk pemindaian -->
+            <div class="barcode" aria-label="Visual placeholder barcode"></div>
+            <div class="code">123618&nbsp;&nbsp;020159</div>
+            <div class="auth-note">Barcode asli perlu dipasang di sini</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="support" id="support">
+      <h3>Customer Support</h3>
+      <p>Official Website: <a href="https://www.pincksmile.com">www.pincksmile.com</a></p>
+      <p>Customer Service: <a href="mailto:cs@pincksmile.com">cs@pincksmile.com</a></p>
+      <p style="margin-top:14px;font-size:10px">Untuk pertanyaan seputar produk dan informasi kemasan, silakan hubungi layanan pelanggan.</p>
+    </section>
+
+    <footer class="footer">
+      Pinck Smile · Prioritize Women's Smile<br>
+      Informasi pada halaman ini mengacu pada desain label yang diberikan.
+    </footer>
+  </main>
+
+  <div class="mobile-cta">
+    <div class="mobile-cta-inner">
+      <div class="cta-text">Pinck Smile Botanical Drops<span>Netto 15 ml · Informasi produk</span></div>
+      <a class="cta-button" href="#facts">Lihat Detail Produk ↓</a>
+    </div>
+  </div>
+</body>
+</html>
