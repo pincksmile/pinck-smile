@@ -1,0 +1,982 @@
+---
+import { SEO } from "astro-seo";
+import "@fontsource-variable/inter/index.css";
+import "../styles/global.css";
+
+const siteUrl = Astro.site
+  ? Astro.site.toString().replace(/\/$/, "")
+  : "https://pinck-smile.pincksmile.workers.dev";
+const canonicalURL = new URL("/pinck-smile-wanita-dewasa/", siteUrl).toString();
+const ogImageUrl = new URL("/galery/pinck-smile-product.png", siteUrl).toString();
+
+const pageTitle = "Pinck Smile 15 ml — Produk Herbal Drops untuk Wanita Dewasa";
+const pageDescription =
+  "Kenali Pinck Smile 15 ml, produk herbal drops untuk wanita dewasa dalam konteks perawatan diri dan pengalaman intim bersama pasangan. Informasi produk lengkap & kanal toko resmi.";
+
+const shopeeUrl = "https://t.co/AGAPw9rHF0";
+const lazadaUrl = "https://t.co/U6YhbyVpt8";
+const whatsappMessage =
+  "Halo Tim Resmi Pinck Smile, saya ingin menanyakan informasi produk Pinck Smile 15 ml untuk wanita dewasa (komposisi, cara pakai pada label, serta ketersediaan di toko resmi).";
+const whatsappUrl = `https://wa.me/6288980874055?text=${encodeURIComponent(whatsappMessage)}`;
+
+const experienceChapters = [
+  {
+    number: "01",
+    title: "Perhatian terhadap Diri Sendiri",
+    body: "Di tengah kesibukan keluarga, pekerjaan, dan peran harian, wanita dewasa sering menomorduakan waktunya sendiri. Memberi jeda tenang adalah bentuk penghargaan paling sederhana bagi tubuh dan pikiran.",
+  },
+  {
+    number: "02",
+    title: "Mengenali Kebutuhan Personal",
+    body: "Setiap fase usia membawa ritme dan kebutuhan yang berbeda. Pada usia 35 tahun ke atas, memahami apa yang membuat diri merasa nyaman, dihargai, dan utuh menjadi bagian penting dari kematangan.",
+  },
+  {
+    number: "03",
+    title: "Kedekatan Emosional & Komunikasi",
+    body: "Pengalaman intim yang bermakna tumbuh dari rasa aman, keterbukaan, dan komunikasi yang hangat bersama pasangan—bukan sekadar rutinitas yang tergesa-gesa.",
+  },
+  {
+    number: "04",
+    title: "Bagian dari Gaya Hidup Dewasa",
+    body: "Memilih produk dengan identitas yang elegan, privat, dan jelas asal-usulnya mencerminkan cara wanita modern merawat diri secara sadar dan bertanggung jawab.",
+  },
+];
+
+const runningCards = [
+  {
+    img: "/galery/pinck-smile-product.png",
+    title: "Pinck Smile Original",
+    tag: "Netto 15 ml",
+  },
+  {
+    img: "/galery/pinck-smile-product.png",
+    title: "Botol Pipet Kaca",
+    tag: "Herbal Drops",
+  },
+  {
+    img: "/products/complete-comfort-set.jpg",
+    title: "Kemasan Elegan",
+    tag: "Privasi Terjaga",
+  },
+  {
+    img: "/products/gentle-intimate-wash.jpg",
+    title: "Nuansa Feminin",
+    tag: "Wanita Dewasa 35+",
+  },
+  {
+    img: "/products/soothing-hydrating-mist.jpg",
+    title: "Desain Minimalis",
+    tag: "Praktis Dibawa",
+  },
+  {
+    img: "/products/ultimate-wellness-ritual.jpg",
+    title: "Rangkaian Resmi",
+    tag: "Kanal Resmi",
+  },
+];
+
+const productSpecs = [
+  {
+    label: "Nama Produk",
+    value: "Pinck Smile",
+    verified: true,
+  },
+  {
+    label: "Netto / Isi Bersih",
+    value: "15 ml",
+    verified: true,
+  },
+  {
+    label: "Bentuk Produk",
+    value: "Cairan tetes (drops) dalam botol kaca frosted dengan pipet",
+    verified: true,
+  },
+  {
+    label: "Positioning Audiens",
+    value: "Wanita dewasa (35 tahun ke atas), wanita menikah atau memiliki pasangan",
+    verified: true,
+  },
+  {
+    label: "Identitas Produsen / Pemilik",
+    value: "Perlu verifikasi sesuai dokumen resmi dan label kemasan fisik",
+    verified: false,
+  },
+  {
+    label: "Daftar Komposisi",
+    value: "Perlu verifikasi sesuai daftar bahan resmi pada kemasan (jangan mengasumsikan komposisi di luar label)",
+    verified: false,
+  },
+  {
+    label: "Cara Penggunaan",
+    value: "Gunakan sesuai petunjuk resmi yang tercantum pada label kemasan Pinck Smile 15 ml",
+    verified: false,
+  },
+  {
+    label: "Peringatan & Perhatian",
+    value: "Periksa label kemasan sebelum digunakan; hentikan bila timbul ketidaknyamanan & konsultasikan dengan tenaga kesehatan bila diperlukan",
+    verified: false,
+  },
+  {
+    label: "Status Izin Edar",
+    value: "Perlu verifikasi nomor registrasi/notifikasi resmi pada kemasan & situs cekbpom.pom.go.id sebelum penayangan iklan final",
+    verified: false,
+  },
+];
+
+const faqs = [
+  {
+    q: "Pinck Smile merupakan produk apa?",
+    a: "Pinck Smile adalah brand produk herbal drops yang dipasarkan untuk wanita dewasa dalam konteks perawatan diri, perhatian personal, dan pengalaman intim bersama pasangan. Produk ini bukan obat farmasi yang ditujukan untuk mendiagnosis, mengobati, atau mencegah penyakit.",
+  },
+  {
+    q: "Pinck Smile ditujukan untuk siapa?",
+    a: "Positioning utama Pinck Smile ditujukan bagi wanita dewasa usia 35 tahun ke atas, khususnya yang sudah menikah atau memiliki pasangan dan menyukai produk feminin bernuansa elegan serta privat.",
+  },
+  {
+    q: "Bagaimana bentuk produknya?",
+    a: "Produk hadir dalam bentuk cairan tetes (drops) di dalam botol kaca frosted bernuansa pink lembut dengan tutup pipet berwarna putih dan aksen rose gold.",
+  },
+  {
+    q: "Berapa ukuran produk Pinck Smile ini?",
+    a: "Ukuran isi bersih (netto) yang diperkenalkan pada halaman ini adalah 15 ml.",
+  },
+  {
+    q: "Bagaimana cara memperoleh produk resmi?",
+    a: "Produk resmi dapat diakses melalui kanal marketplace resmi Pinck Smile di Shopee dan Lazada, atau dengan menghubungi tim penjual melalui WhatsApp resmi yang tercantum di bagian bawah halaman ini.",
+  },
+  {
+    q: "Bagaimana cara mengetahui informasi penggunaan yang tepat?",
+    a: "Seluruh informasi penggunaan, takaran, penyimpanan, dan peringatan mengikuti petunjuk yang tertera langsung pada label kemasan fisik resmi. Pastikan membaca label sebelum digunakan atau bertanya langsung kepada penjual resmi.",
+  },
+  {
+    q: "Apakah informasi komposisi dan izin edar tersedia?",
+    a: "Pada halaman informasi produk ini, kami tidak mencantumkan angka izin edar maupun komposisi yang belum diverifikasi secara langsung dari dokumen resmi kemasan. Sebelum penggunaan maupun penayangan iklan penuh, pastikan memeriksa komposisi, nomor batch, tanggal kedaluwarsa, serta status izin edar pada kemasan fisik dan pangkalan data resmi BPOM (cekbpom.pom.go.id).",
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalURL}#webpage`,
+    url: canonicalURL,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage: "id-ID",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${canonicalURL}#product` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${canonicalURL}#product`,
+    name: "Pinck Smile 15 ml",
+    description:
+      "Produk herbal drops berukuran 15 ml yang dipasarkan untuk wanita dewasa dalam konteks perawatan diri dan pengalaman intim bersama pasangan.",
+    image: [ogImageUrl],
+    brand: { "@type": "Brand", name: "Pinck Smile" },
+    size: "15 ml",
+    audience: {
+      "@type": "PeopleAudience",
+      suggestedGender: "female",
+      suggestedMinAge: 35,
+    },
+    url: canonicalURL,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: `${siteUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Pinck Smile Wanita Dewasa",
+        item: canonicalURL,
+      },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#990000" />
+    <meta name="google-site-verification" content="googlecb55c40e4a440bf0" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="keywords"
+      content="Pinck Smile, Pinck Smile wanita dewasa, Pinck Smile 15 ml, Pinck Smile produk wanita, Pinck Smile informasi produk, herbal drops wanita dewasa"
+    />
+    <meta name="author" content="Pinck Smile" />
+    <meta name="language" content="Indonesian" />
+
+    <!-- Google Fonts matching /cegah-masalah-kewanitaan/ ad layout -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <SEO
+      title={pageTitle}
+      description={pageDescription}
+      canonical={canonicalURL}
+      openGraph={{
+        basic: {
+          url: canonicalURL,
+          type: "website",
+          title: pageTitle,
+          image: ogImageUrl,
+        },
+        optional: {
+          siteName: "PINCK SMILE",
+          description: pageDescription,
+          locale: "id_ID",
+        },
+        image: {
+          alt: "Pinck Smile 15 ml — Produk Herbal Drops untuk Wanita Dewasa",
+          width: 1024,
+          height: 1024,
+        },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        title: pageTitle,
+        description: pageDescription,
+        image: ogImageUrl,
+        imageAlt: "Pinck Smile 15 ml — Botol Kaca Frosted Pink",
+      }}
+    />
+
+    {
+      structuredData.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
+    <!-- Meta Pixel Code -->
+    <script is:inline>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1888395735650432');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <style is:inline>
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #1f2024;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Strictly lock resolution to Mobile Viewport (420px) matching /cegah-masalah-kewanitaan/ */
+      .mobile-viewport-lock {
+        width: 100%;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .font-impact {
+        font-family: 'Anton', 'Archivo Black', Impact, sans-serif;
+        letter-spacing: 0.02em;
+      }
+      .font-black-display {
+        font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+      }
+      .font-body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .text-stroke-white {
+        -webkit-text-stroke: 3px #ffffff;
+        paint-order: stroke fill;
+      }
+      .text-stroke-white-sm {
+        -webkit-text-stroke: 2px #ffffff;
+        paint-order: stroke fill;
+      }
+      .text-stroke-red {
+        -webkit-text-stroke: 2px #8b0000;
+        paint-order: stroke fill;
+      }
+      @keyframes bounceDown {
+        0%, 100% { transform: translateY(0); opacity: 1; }
+        50% { transform: translateY(7px); opacity: 0.75; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+        50% { transform: scale(1.02); box-shadow: 0 0 22px 5px rgba(250, 204, 21, 0.7); }
+      }
+      @keyframes cardRunning {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-chevron {
+        animation: bounceDown 1.1s infinite ease-in-out;
+      }
+      .animate-cta-pulse {
+        animation: pulseGlow 1.6s infinite ease-in-out;
+      }
+      .animate-card-running {
+        display: flex;
+        width: max-content;
+        animation: cardRunning 26s linear infinite;
+        will-change: transform;
+      }
+      .card-running-wrapper:hover .animate-card-running,
+      .card-running-wrapper:active .animate-card-running {
+        animation-play-state: paused;
+      }
+      details.ps-faq > summary {
+        list-style: none;
+      }
+      details.ps-faq > summary::-webkit-details-marker {
+        display: none;
+      }
+      details.ps-faq[open] .ps-chevron {
+        transform: rotate(180deg);
+      }
+      .ps-chevron {
+        transition: transform 180ms ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animate-chevron,
+        .animate-cta-pulse,
+        .animate-card-running {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#1F2024] font-body text-neutral-900 antialiased selection:bg-red-700 selection:text-yellow-300 pb-20">
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1888395735650432&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+
+    <!-- MAIN 420px MOBILE AD CANVAS (Same visual layout as /cegah-masalah-kewanitaan/) -->
+    <main class="mobile-viewport-lock bg-white shadow-[0_0_50px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col">
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 1 — HERO (Scalev visual style, Pinck Smile Wanita Dewasa copy)-->
+      <!-- ===================================================================== -->
+      <section
+        id="hero"
+        class="relative w-full overflow-hidden bg-gradient-to-b from-[#FFE5F7] via-[#FFF4FB] to-[#990000]"
+      >
+        <div class="pt-5 pb-0 flex flex-col items-center text-center">
+          <!-- Brand Logo -->
+          <img
+            src="/pinck-smile-logo.png"
+            alt="Pinck Smile"
+            class="h-11 w-auto object-contain mb-3"
+            width="132"
+            height="44"
+          />
+
+          <!-- Top Headline Block -->
+          <div class="px-3 z-10">
+            <h1 class="font-impact uppercase leading-[1.08] tracking-wide text-[29px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]">
+              <span class="text-black text-stroke-white">PINCK SMILE —</span>
+              <br />
+              <span class="text-[#9E0B0F] text-stroke-white">KENALI PRODUK</span>
+              <br />
+              <span class="text-black text-stroke-white">WANITA DEWASA</span>
+            </h1>
+
+            <!-- Dark Red Pill Badge -->
+            <div class="mt-3 inline-flex items-center justify-center bg-[#990000] border-2 border-[#7A0000] rounded-full px-5 py-1.5 shadow-lg">
+              <span class="font-black-display text-[#FFEA00] text-[13px] tracking-wide uppercase drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+                HERBAL DROPS • NETTO 15 ML
+              </span>
+            </div>
+
+            <p class="mt-3 text-[12.5px] font-semibold leading-relaxed text-[#29232B] px-1">
+              Pendamping perawatan diri wanita dewasa dalam konteks kenyamanan
+              personal dan perjalanan keintiman yang lebih bermakna bersama pasangan.
+            </p>
+          </div>
+
+          <!-- Untouched Original Product Bottle Photo -->
+          <div class="relative w-full px-5 mt-4 mb-4 flex justify-center">
+            <div class="relative w-full max-w-[300px] rounded-2xl overflow-hidden border-[3px] border-white shadow-2xl bg-[#FFE5F7]">
+              <img
+                src="/galery/pinck-smile-product.png"
+                alt="Foto produk asli botol Pinck Smile 15 ml kaca frosted pink dengan tutup pipet rose gold"
+                width="600"
+                height="600"
+                fetchpriority="high"
+                referrerpolicy="no-referrer"
+                class="w-full aspect-square object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Quick Primary CTA inside Hero -->
+          <div class="w-full px-4 mb-4">
+            <a
+              href="#toko-resmi"
+              class="animate-cta-pulse block bg-gradient-to-b from-[#FFEA00] to-[#F59E0B] border-[3px] border-[#7A0000] rounded-2xl py-2.5 px-3 text-center shadow-xl"
+            >
+              <span class="font-impact uppercase text-[#990000] text-[20px] tracking-wide block leading-none">
+                KUNJUNGI TOKO RESMI ↓
+              </span>
+              <span class="font-bold text-black text-[10.5px] block mt-0.5">
+                Shopee • Lazada • Hubungi Penjual Resmi
+              </span>
+            </a>
+          </div>
+
+          <!-- Bottom Dark Red Strip -->
+          <div class="w-full bg-[#990000] border-t-4 border-[#FFEA00] px-3.5 py-3 text-center">
+            <p class="font-black-display uppercase text-[12.5px] leading-[1.3] tracking-tight text-white">
+              <span class="text-[#FFEA00]">WANITA DEWASA 35+</span> • BOTOL PIPET KACA{" "}
+              <span class="text-[#FFEA00]">15 ML</span> • PRIVASI TERJAGA
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2 — TENTANG PINCK SMILE (Matches Poster 2 red card container) -->
+      <!-- ===================================================================== -->
+      <section class="w-full bg-white pt-5 pb-4 px-3" id="tentang">
+        <h2 class="font-impact text-center text-black uppercase text-[30px] leading-none tracking-tight mb-3.5">
+          TENTANG PINCK SMILE
+        </h2>
+
+        <div class="bg-[#990000] rounded-[22px] p-3 shadow-lg flex flex-col gap-3">
+          <p class="font-black-display text-center uppercase text-[#FFEA00] text-[14.5px] leading-snug drop-shadow-[0_2px_2px_rgba(0,0,0,0.85)] px-1">
+            “IDENTITAS YANG JELAS,<br />PENDEKATAN YANG DEWASA”
+          </p>
+
+          <!-- Card 1 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-md border border-neutral-200">
+            <div class="bg-[#29232B] text-white px-3 py-1.5 flex items-center justify-between text-[10px] font-bold tracking-wider">
+              <span class="uppercase">Profil Produk</span>
+              <span class="text-[#FFEA00]">Netto 15 ml</span>
+            </div>
+            <div class="p-3">
+              <h3 class="font-extrabold text-neutral-900 text-[14px] leading-snug">
+                Apa itu <span class="text-[#990000]">Pinck Smile</span>?
+              </h3>
+              <p class="text-[11.5px] text-neutral-700 mt-1.5 leading-relaxed">
+                <strong>Pinck Smile</strong> adalah produk berbentuk cairan tetes
+                (<em>herbal drops</em>) berukuran 15 ml yang diposisikan bagi
+                wanita dewasa—khususnya usia 35 tahun ke atas yang telah menikah
+                atau memiliki pasangan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white rounded-xl p-3 shadow-md border border-neutral-200">
+            <span class="text-[9.5px] font-extrabold text-[#990000] uppercase block">
+              Bentuk &amp; Kategori Produk
+            </span>
+            <p class="text-[11.5px] text-neutral-700 mt-1 leading-relaxed">
+              Hadir dalam botol pipet kaca frosted pink lembut dengan aksen rose
+              gold. Klasifikasi regulasi resmi merujuk pada dokumen produsen dan
+              label fisik kemasan. <strong>Pinck Smile bukan obat farmasi.</strong>
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-xl p-3 shadow-md border border-neutral-200">
+            <span class="text-[9.5px] font-extrabold text-[#990000] uppercase block">
+              Identitas &amp; Panduan Penggunaan
+            </span>
+            <p class="text-[11.5px] text-neutral-700 mt-1 leading-relaxed">
+              Dirancang dengan nuansa feminin, modern, dan menjaga privasi—tanpa
+              menjanjikan efek instan. Selalu ikuti petunjuk pemakaian, penyimpanan,
+              dan peringatan yang tertera langsung pada label kemasan resmi.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Yellow Callout Box -->
+        <div class="mt-3.5 bg-[#FFEA00] border-[3px] border-black rounded-2xl py-3 px-3 text-center shadow-md">
+          <p class="font-impact uppercase text-[20px] leading-tight tracking-wide">
+            <span class="text-black">ELEGAN,</span>
+            <span class="text-[#990000]"> PRIVAT, &amp;</span>
+            <span class="text-black"> BERTANGGUNG JAWAB</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 3 — PENGALAMAN PERSONAL WANITA (Matches Poster 3 & 7 rhythm)  -->
+      <!-- ===================================================================== -->
+      <section class="w-full bg-white py-3 px-3.5 flex flex-col gap-3" id="pengalaman">
+        <div class="text-center px-1">
+          <h2 class="font-impact uppercase text-black text-[26px] leading-[1.12]">
+            PENGALAMAN <span class="text-[#990000]">PERSONAL WANITA</span>
+          </h2>
+          <p class="text-[11.5px] text-neutral-600 mt-1 leading-relaxed">
+            Untuk wanita dewasa yang ingin lebih mengenal kebutuhan dirinya dalam
+            perjalanan keintiman yang lebih bermakna bersama pasangan.
+          </p>
+        </div>
+
+        {experienceChapters.map((item) => (
+          <div class="bg-white border-[2.5px] border-[#990000] rounded-2xl overflow-hidden shadow-md">
+            <div class="bg-[#8F0000] px-3 py-2 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FFEA00] text-[#8F0000] font-black-display text-[11px] shrink-0">
+                {item.number}
+              </span>
+              <h3 class="font-impact uppercase text-[#FFEA00] text-[16px] tracking-wide leading-tight">
+                {item.title}
+              </h3>
+            </div>
+            <p class="p-3 text-[11.5px] text-neutral-800 leading-relaxed">
+              {item.body}
+            </p>
+          </div>
+        ))}
+
+        <!-- Bottom Yellow Quote Banner -->
+        <div class="mt-1 bg-[#FFEA00] border-[3px] border-black rounded-2xl py-3 px-3 text-center shadow-md">
+          <p class="font-black-display uppercase text-black text-[12.5px] leading-snug">
+            “KEANGGUNAN WANITA DEWASA LAHIR SAAT IA BERANI MEMBERI RUANG UNTUK KENYAMANAN DIRINYA SENDIRI.”
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 4 — PRESENTASI PRODUK & CARD RUNNING (Matches Poster 15)      -->
+      <!-- ===================================================================== -->
+      <section
+        class="w-full bg-gradient-to-b from-[#CC0000] via-[#DF2A2A] to-[#990000] pt-5 mt-3 overflow-hidden"
+        id="presentasi"
+      >
+        <div class="px-3 text-center">
+          <h2 class="font-impact uppercase text-[#FFEA00] text-[25px] leading-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.65)]">
+            PRESENTASI KEMASAN ASLI
+          </h2>
+          <p class="text-white text-[11.5px] mt-1 leading-relaxed">
+            Desain botol kaca frosted pink lembut dengan aksen tutup rose gold—minimalis,
+            feminin, dan mudah disimpan secara privat.
+          </p>
+        </div>
+
+        <div class="px-5 mt-3.5">
+          <div class="bg-[#FFE5F7] rounded-2xl p-2 border-[3px] border-[#FFEA00] shadow-2xl">
+            <img
+              src="/galery/pinck-smile-product.png"
+              alt="Tampilan studio asli botol Pinck Smile 15 ml di atas latar pink pastel"
+              width="600"
+              height="600"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="w-full aspect-square object-cover rounded-xl"
+            />
+          </div>
+        </div>
+
+        <!-- Running Image Cards Strip (Exact same animation as /cegah-masalah-kewanitaan/) -->
+        <div class="mt-4">
+          <div class="px-3 mb-2 flex items-center justify-center">
+            <span class="inline-flex items-center gap-1.5 bg-[#FFEA00] text-[#800000] font-black-display uppercase text-[10px] tracking-wider px-3 py-1 rounded-full shadow">
+              <span>Galeri &amp; Detail Produk Pinck Smile</span>
+            </span>
+          </div>
+
+          <div class="card-running-wrapper relative w-full overflow-hidden py-1.5">
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#D61E1E] to-transparent z-10"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-[#D61E1E] to-transparent z-10"></div>
+
+            <div class="animate-card-running">
+              <div class="flex gap-2.5 pr-2.5">
+                {runningCards.map((card) => (
+                  <a
+                    href="#toko-resmi"
+                    class="w-[146px] shrink-0 bg-white rounded-2xl p-1.5 shadow-xl border-2 border-[#FFEA00]/85 flex flex-col overflow-hidden hover:scale-[1.03] transition-transform"
+                  >
+                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-pink-50 border border-pink-100">
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="pt-1.5 pb-1 px-1 text-center">
+                      <p class="font-extrabold text-[11px] text-neutral-900 leading-tight truncate">
+                        {card.title}
+                      </p>
+                      <span class="inline-block mt-1 text-[9px] font-bold text-[#B80000] bg-red-50 border border-red-200 rounded-full px-2 py-0.5 leading-none">
+                        {card.tag}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              <div class="flex gap-2.5 pr-2.5" aria-hidden="true">
+                {runningCards.map((card) => (
+                  <a
+                    href="#toko-resmi"
+                    tabindex="-1"
+                    class="w-[146px] shrink-0 bg-white rounded-2xl p-1.5 shadow-xl border-2 border-[#FFEA00]/85 flex flex-col overflow-hidden hover:scale-[1.03] transition-transform"
+                  >
+                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-pink-50 border border-pink-100">
+                      <img
+                        src={card.img}
+                        alt=""
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="pt-1.5 pb-1 px-1 text-center">
+                      <p class="font-extrabold text-[11px] text-neutral-900 leading-tight truncate">
+                        {card.title}
+                      </p>
+                      <span class="inline-block mt-1 text-[9px] font-bold text-[#B80000] bg-red-50 border border-red-200 rounded-full px-2 py-0.5 leading-none">
+                        {card.tag}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Red Curved Bottom Strip -->
+        <div class="mt-3 bg-[#800000] rounded-t-[30px] pt-4 pb-5 px-4 text-center border-t-4 border-[#FFEA00]/60 shadow-inner">
+          <p class="font-extrabold text-white text-[13px] leading-snug">
+            <span class="text-[#FFEA00] font-black-display">PINCK SMILE 15 ML</span>{" "}
+            — Botol pipet kaca frosted pink lembut, dirancang untuk wanita dewasa
+            dengan privasi terjaga.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 5 — INFORMASI PRODUK & STATUS VERIFIKASI                      -->
+      <!-- ===================================================================== -->
+      <section class="w-full bg-white py-5 px-3" id="informasi">
+        <div class="text-center mb-3">
+          <h2 class="font-impact uppercase text-black text-[26px] leading-none">
+            INFORMASI <span class="text-[#990000]">PRODUK</span>
+          </h2>
+          <p class="text-[11px] text-neutral-600 mt-1.5 leading-relaxed">
+            Ringkasan data produk &amp; status verifikasi. Item yang belum memiliki
+            dokumen resmi di project ditandai secara transparan.
+          </p>
+        </div>
+
+        <div class="border-2 border-neutral-300 rounded-2xl bg-[#FAFAFA] overflow-hidden shadow-lg">
+          <dl class="divide-y divide-neutral-200">
+            {productSpecs.map((row) => (
+              <div class="p-3 bg-white">
+                <dt class="text-[10.5px] font-extrabold uppercase tracking-wide text-[#990000]">
+                  {row.label}
+                </dt>
+                <dd class="text-[12px] text-neutral-800 mt-0.5 leading-relaxed">
+                  {row.value}
+                  {!row.verified && (
+                    <span class="block mt-1 text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5 w-fit">
+                      Menunggu verifikasi dokumen resmi label kemasan
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="mt-3 rounded-xl border-2 border-[#CC0000]/30 bg-[#FFF7FA] p-3 text-[11px] leading-relaxed text-neutral-700">
+          <strong class="text-[#990000]">Catatan Kepatuhan:</strong> Tidak ada
+          klaim efek instan, klaim penyembuhan medis, maupun nomor izin edar yang
+          dicantumkan sebelum terverifikasi. Periksa kemasan fisik serta status
+          registrasi resmi di{" "}
+          <a
+            href="https://cekbpom.pom.go.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#990000] font-bold underline"
+          >
+            cekbpom.pom.go.id
+          </a>
+          .
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 6 — 3 SEGEL KOMITMEN RESMI (Matches Poster 16 cream section)  -->
+      <!-- ===================================================================== -->
+      <section class="relative w-full bg-[#FAF6F0] pb-6 pt-0 px-4 overflow-hidden border-t border-neutral-200">
+        <div class="mx-auto max-w-[260px] bg-[#B80000] rounded-b-2xl py-2 px-4 text-center shadow-md flex items-center justify-center gap-2">
+          <span class="w-5 h-5 rounded-full border-2 border-white text-white flex items-center justify-center font-extrabold text-[10px]">
+            ✓
+          </span>
+          <span class="font-extrabold italic uppercase text-white text-sm tracking-wide">
+            HALAMAN RESMI
+          </span>
+        </div>
+
+        <div class="my-4 flex flex-col items-center">
+          <img
+            src="/pinck-smile-logo.svg"
+            alt="Pinck Smile"
+            class="h-12 w-auto object-contain drop-shadow"
+          />
+          <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-600 mt-1">
+            Edisi Wanita Dewasa • 15 ml
+          </span>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-1 shadow-lg flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-[#111827] border border-amber-200 flex flex-col items-center justify-center text-center p-1">
+                <span class="font-black-display text-[#FFEA00] text-[11px] leading-none">15 ML</span>
+                <span class="text-[6.5px] font-bold text-white uppercase mt-0.5">DROPS</span>
+              </div>
+            </div>
+            <p class="font-black-display uppercase text-[#B80000] text-[13.5px] leading-tight">
+              FOTO KEMASAN ASLI<br />
+              <span class="font-body font-semibold normal-case text-neutral-700 text-[11px]">
+                Botol kaca frosted pink &amp; tutup pipet rose gold
+              </span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-1 shadow-lg flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-[#111827] border border-amber-200 flex flex-col items-center justify-center text-center p-1">
+                <span class="font-black-display text-[#FFEA00] text-[10px] leading-none">PRIVAT</span>
+                <span class="text-[6.5px] font-bold text-white uppercase mt-0.5">DISCREET</span>
+              </div>
+            </div>
+            <p class="font-black-display uppercase text-[#B80000] text-[13.5px] leading-tight">
+              PRIVASI TERJAGA<br />
+              <span class="font-body font-semibold normal-case text-neutral-700 text-[11px]">
+                Pengemasan tertutup melalui kanal resmi
+              </span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-1 shadow-lg flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-amber-950 border border-amber-200 flex flex-col items-center justify-center text-center p-1">
+                <span class="font-black-display text-white text-[9px] uppercase leading-tight">
+                  JUJUR &amp;<br />JELAS
+                </span>
+              </div>
+            </div>
+            <p class="font-black-display uppercase text-[#B80000] text-[13.5px] leading-tight">
+              INFORMASI TRANSPARAN<br />
+              <span class="font-body font-semibold normal-case text-neutral-700 text-[11px]">
+                Tanpa klaim berlebihan; rujuk label resmi kemasan
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 7 — FAQ (7 Compliant Verified Questions)                      -->
+      <!-- ===================================================================== -->
+      <section class="w-full bg-white py-5 px-3 border-t border-neutral-200" id="faq">
+        <div class="text-center mb-3.5">
+          <h2 class="font-impact uppercase text-black text-[26px] leading-none">
+            PERTANYAAN <span class="text-[#990000]">UMUM (FAQ)</span>
+          </h2>
+        </div>
+
+        <div class="space-y-2.5">
+          {faqs.map((item) => (
+            <details class="ps-faq border-2 border-neutral-200 open:border-[#990000] rounded-xl bg-[#FAFAFA] overflow-hidden shadow-sm">
+              <summary class="cursor-pointer px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                <span class="font-bold text-neutral-900 text-[12.5px] leading-snug">
+                  {item.q}
+                </span>
+                <svg
+                  class="ps-chevron w-4 h-4 text-[#990000] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 9l6 6 6-6"
+                  />
+                </svg>
+              </summary>
+              <div class="px-3.5 pb-3 pt-0.5 text-[11.5px] leading-relaxed text-neutral-700 border-t border-neutral-200/70 bg-white">
+                {item.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 8 — MARKETPLACE CTA (#toko-resmi, Matches Poster 13 & 14)     -->
+      <!-- ===================================================================== -->
+      <div class="w-full bg-white pt-2 pb-1 flex justify-center gap-6">
+        {[1, 2, 3].map(() => (
+          <div class="animate-chevron flex flex-col items-center -space-y-3">
+            <svg class="w-8 h-8 text-[#CC0000]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+            <svg class="w-8 h-8 text-[#FF9900]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+          </div>
+        ))}
+      </div>
+
+      <section id="toko-resmi" class="w-full bg-white px-3 py-4 scroll-mt-4">
+        <div class="border-2 border-[#CC0000] rounded-2xl bg-[#FAFAFA] p-4 shadow-xl text-center">
+          <span class="inline-block bg-[#990000] text-[#FFEA00] font-black-display uppercase text-[10px] tracking-wider px-3 py-1 rounded-full">
+            KANAL RESMI PINCK SMILE
+          </span>
+          <h2 class="font-impact uppercase text-black text-[23px] leading-tight mt-2.5">
+            KUNJUNGI <span class="text-[#990000]">TOKO RESMI</span> KAMI
+          </h2>
+          <p class="text-[11.5px] text-neutral-600 mt-1.5 leading-relaxed">
+            Pastikan Anda selalu memeriksa identitas toko, ketersediaan, dan
+            detail pada label kemasan sebelum melakukan pemesanan.
+          </p>
+
+          <div class="mt-4 flex flex-col gap-2.5">
+            <a
+              href={shopeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full rounded-xl bg-[#EE4D2D] hover:opacity-95 text-white font-black-display uppercase text-[14px] py-3.5 px-4 shadow-lg flex items-center justify-center gap-2 transition"
+            >
+              <span>Beli di Shopee ↗</span>
+            </a>
+            <a
+              href={lazadaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full rounded-xl bg-[#0F146D] hover:opacity-95 text-white font-black-display uppercase text-[14px] py-3.5 px-4 shadow-lg flex items-center justify-center gap-2 transition"
+            >
+              <span>Beli di Lazada ↗</span>
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-black-display uppercase text-[14px] py-3.5 px-4 shadow-lg flex items-center justify-center gap-2 transition"
+            >
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+              </svg>
+              <span>Hubungi Penjual</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- FOOTER & DISCLAIMER (Matches /cegah-masalah-kewanitaan/ footer)       -->
+      <!-- ===================================================================== -->
+      <section
+        class="mobile-viewport-lock bg-[#FFF4FA] px-4 py-4 text-center border-t border-pink-200"
+        aria-label="Disclaimer produk"
+      >
+        <p class="text-[11px] leading-relaxed text-neutral-700">
+          <strong>Disclaimer:</strong> Informasi pada halaman ini disajikan untuk
+          pengenalan produk dan edukasi umum wanita dewasa. Pinck Smile bukan obat
+          medis dan tidak dimaksudkan untuk mendiagnosis, mengobati, menyembuhkan,
+          atau mencegah penyakit apa pun. Hasil pengalaman personal dapat berbeda
+          pada setiap individu. Selalu merujuk pada komposisi, aturan pakai,
+          peringatan, serta status izin edar resmi pada kemasan fisik produk
+          sebelum penggunaan maupun publikasi iklan.
+        </p>
+      </section>
+
+      <footer class="w-full bg-neutral-100 border-t border-neutral-200 py-5 px-3 text-center text-[11px] text-neutral-500 space-y-2.5">
+        <div class="flex justify-center">
+          <img
+            src="/pinck-smile-logo.png"
+            alt="Pinck Smile"
+            class="h-8 w-auto object-contain"
+            width="96"
+            height="32"
+          />
+        </div>
+        <p class="font-bold text-neutral-700">
+          © {new Date().getFullYear()} Pinck Smile — Edisi Wanita Dewasa
+        </p>
+        <div class="flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-[10px] text-neutral-600">
+          <a href="/" class="hover:text-neutral-900 underline">Beranda</a>
+          <a href="/cegah-masalah-kewanitaan/" class="hover:text-neutral-900 underline">Cegah Masalah Kewanitaan</a>
+          <a href="/pinck-smile-obat-apa/" class="hover:text-neutral-900 underline">Pinck Smile Obat Apa?</a>
+          <a href="/produk-original/" class="hover:text-neutral-900 underline">Verifikasi Original</a>
+          <a href="/blog/" class="hover:text-neutral-900 underline">Jurnal Edukasi</a>
+          <a href="/#faq" class="hover:text-neutral-900 underline">Kebijakan Privasi</a>
+          <a href="/contact/" class="hover:text-neutral-900 underline">Kontak</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- STICKY BOTTOM 420px MOBILE CTA BAR (Same as /cegah-masalah-kewanitaan/) -->
+    <div class="fixed bottom-0 inset-x-0 z-50 pointer-events-none">
+      <div class="mobile-viewport-lock pointer-events-auto bg-white/95 backdrop-blur-md border-t-2 border-[#CC0000] py-2 px-3 shadow-[0_-4px_20px_rgba(0,0,0,0.25)] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="inline-block bg-[#CC0000] text-[#FFEA00] text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase">
+            PINCK SMILE 15 ML
+          </span>
+          <p class="font-extrabold text-neutral-900 text-[11px] truncate mt-0.5">
+            Wanita Dewasa • Kanal Resmi
+          </p>
+        </div>
+        <a
+          href="#toko-resmi"
+          class="shrink-0 bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-[11px] px-3.5 py-2.5 rounded-xl shadow-md flex items-center gap-1 transition"
+        >
+          <span>TOKO RESMI</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -9,7 +9,7 @@ const logoProduct = "/pinck-smile-logo.png";
 
 // Ganti URL berikut dengan tautan resmi toko dan WhatsApp Anda.
 const shopeeUrl = "#pemesanan";
-const lazadaUrl = "#pemesanan";
+const lazadaUrl = "https://t.co/U6YhbyVpt8";
 const whatsappUrl = "#pemesanan";
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, "") : "https://pinck-smile.pincksmile.workers.dev";
 const canonicalURL = `${siteUrl}/pinck-smile-promo/`;
@@ -178,7 +178,7 @@ const canonicalURL = `${siteUrl}/pinck-smile-promo/`;
             <span class="arrow">↗</span>
           </a>
 
-          <a class="order-card" href={lazadaUrl}>
+          <a class="order-card" href={lazadaUrl} target="_blank" rel="noopener noreferrer">
             <span class="store-icon lazada">L</span>
             <span class="store-info">
               <strong>Lazada</strong>

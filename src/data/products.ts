@@ -135,7 +135,7 @@ export const products: Product[] = [
       },
     ],
     shopeeUrl: "https://t.co/AGAPw9rHF0",
-    lazadaUrl: "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5",
+    lazadaUrl: "https://t.co/U6YhbyVpt8",
     waText: "Halo Concierge PINCK SMILE, saya ingin memesan Gentle Intimate Wash (150ml). Mohon info ketersediaan dan promo pengiriman privat.",
   },
   {
@@ -224,7 +224,7 @@ export const products: Product[] = [
       },
     ],
     shopeeUrl: "https://t.co/AGAPw9rHF0",
-    lazadaUrl: "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5",
+    lazadaUrl: "https://t.co/U6YhbyVpt8",
     waText: "Halo Concierge PINCK SMILE, saya ingin memesan Soothing Hydrating Mist (60ml). Mohon dibantu untuk proses pemesanannya.",
   },
   {
@@ -317,7 +317,7 @@ export const products: Product[] = [
       },
     ],
     shopeeUrl: "https://t.co/AGAPw9rHF0",
-    lazadaUrl: "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5",
+    lazadaUrl: "https://t.co/U6YhbyVpt8",
     waText: "Halo Concierge PINCK SMILE, saya ingin memesan Aura Intimate Device secara privat. Mohon panduan ketersediaan dan garansi resminya.",
   },
   {
@@ -393,7 +393,7 @@ export const products: Product[] = [
       },
     ],
     shopeeUrl: "https://t.co/AGAPw9rHF0",
-    lazadaUrl: "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5",
+    lazadaUrl: "https://t.co/U6YhbyVpt8",
     waText: "Halo Concierge PINCK SMILE, saya ingin memesan Complete Comfort Set (Rp 259.000). Mohon bantu proses pengiriman privatnya ya.",
   },
   {
@@ -475,7 +475,7 @@ export const products: Product[] = [
       },
     ],
     shopeeUrl: "https://t.co/AGAPw9rHF0",
-    lazadaUrl: "https://www.lazada.co.id/products/i8804428860.html?spm=a1zawh.24863640.table_online_product.1.651f1e13w9wlT5",
+    lazadaUrl: "https://t.co/U6YhbyVpt8",
     waText: "Halo Concierge PINCK SMILE, saya ingin memesan Ultimate Wellness Ritual (Rp 699.000). Mohon info nomor rekening / tautan pembayaran privat.",
   },
 ];
