@@ -1,0 +1,898 @@
+---
+interface Props {
+  tiktokShopUrl?: string;
+}
+
+const {
+  tiktokShopUrl = "https://t.co/BzZpuazhVX",
+} = Astro.props;
+---
+
+<section
+  id="tiktok-shop-showcase"
+  class="tt-showcase"
+  aria-labelledby="tt-showcase-heading"
+>
+  <!-- Ambient soft studio glow layers (pure CSS, GPU-composited) -->
+  <div class="tt-glow tt-glow--top" aria-hidden="true"></div>
+  <div class="tt-glow tt-glow--right" aria-hidden="true"></div>
+  <div class="tt-glow tt-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Subtle floating rose petals (pure CSS shapes, zero heavy images) -->
+  <div class="tt-petals" aria-hidden="true">
+    <span class="tt-petal tt-petal--1"></span>
+    <span class="tt-petal tt-petal--2"></span>
+    <span class="tt-petal tt-petal--3"></span>
+    <span class="tt-petal tt-petal--4"></span>
+    <span class="tt-petal tt-petal--5"></span>
+    <span class="tt-sparkle tt-sparkle--1"></span>
+    <span class="tt-sparkle tt-sparkle--2"></span>
+    <span class="tt-sparkle tt-sparkle--3"></span>
+  </div>
+
+  <div class="tt-inner">
+    <!-- Brand Mark & Subtitle -->
+    <div class="tt-copy tt-reveal">
+      <div class="tt-brand-lockup">
+        <svg
+          class="tt-lotus"
+          viewBox="0 0 48 32"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M24 28C24 28 17 19 17 11C17 6.5 20.5 3.5 24 2C27.5 3.5 31 6.5 31 11C31 19 24 28 24 28Z"
+            fill="url(#ttLotusGrad)"
+          />
+          <path
+            d="M24 28C24 28 11 23 7 15C5 11 7 8 9 7C13 9 18 16 24 28Z"
+            fill="url(#ttLotusGrad)"
+            opacity="0.82"
+          />
+          <path
+            d="M24 28C24 28 37 23 41 15C43 11 41 8 39 7C35 9 30 16 24 28Z"
+            fill="url(#ttLotusGrad)"
+            opacity="0.82"
+          />
+          <defs>
+            <linearGradient
+              id="ttLotusGrad"
+              x1="7"
+              y1="2"
+              x2="41"
+              y2="28"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#E93E8C" />
+              <stop offset="1" stop-color="#B01560" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="tt-brand-name">Pinck Smile</span>
+        <span class="tt-brand-sub">Feminine Wellness</span>
+      </div>
+
+      <!-- Official Store Badge -->
+      <div class="tt-badge-wrap">
+        <span class="tt-official-badge">
+          <svg
+            class="tt-badge-tiktok"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+          </svg>
+          <span>PINCK SMILE OFFICIAL STORE</span>
+        </span>
+      </div>
+
+      <!-- Main Headline -->
+      <h2 id="tt-showcase-heading" class="tt-headline">
+        Temukan <span class="tt-headline-accent">Pinck Smile</span><br />
+        di <strong class="tt-headline-tiktok">TikTok Shop</strong>
+      </h2>
+
+      <!-- Subheadline -->
+      <p class="tt-subheadline">
+        Kunjungi toko resmi Pinck Smile untuk melihat informasi produk dan
+        pilihan pembelian yang tersedia.
+      </p>
+    </div>
+
+    <!-- Dominant Real Bottle Visual Stage -->
+    <div class="tt-visual tt-reveal tt-reveal--delay" data-tt-tilt-stage>
+      <div class="tt-stage" data-tt-tilt-card>
+        <div class="tt-halo-ring" aria-hidden="true"></div>
+        <div class="tt-halo-core" aria-hidden="true"></div>
+
+        <div class="tt-product-float">
+          <div class="tt-product-glass">
+            <img
+              src="/assets/aistudio/Botol_Serum_Pink_Net_15ml_4e0a21fc.png"
+              alt="Botol asli Pinck Smile 15 ml dengan tutup pipet putih dan aksen rose gold"
+              width="1254"
+              height="1254"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              class="tt-product-img"
+            />
+          </div>
+        </div>
+
+        <!-- Sculpted Rose Pink Studio Pedestal -->
+        <div class="tt-pedestal" aria-hidden="true">
+          <div class="tt-pedestal-top"></div>
+          <div class="tt-pedestal-body"></div>
+          <div class="tt-pedestal-shadow"></div>
+        </div>
+
+        <div class="tt-stage-caption">
+          <span class="tt-stage-caption-main">Pinck Smile Original</span>
+          <span class="tt-stage-caption-sep" aria-hidden="true">·</span>
+          <span class="tt-stage-caption-sub">Netto 15 ml</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Mobile-Friendly Full-Width TikTok Shop CTA -->
+    <div class="tt-cta-wrap tt-reveal">
+      <a
+        href={tiktokShopUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tt-cta-btn"
+      >
+        <span class="tt-cta-icon" aria-hidden="true">
+          <svg class="tt-tiktok-glyph tt-tiktok-glyph--cyan" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+          </svg>
+          <svg class="tt-tiktok-glyph tt-tiktok-glyph--pink" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+          </svg>
+          <svg class="tt-tiktok-glyph tt-tiktok-glyph--white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+          </svg>
+        </span>
+        <span class="tt-cta-divider" aria-hidden="true"></span>
+        <span class="tt-cta-label">Lihat Produk di TikTok Shop</span>
+        <svg
+          class="tt-cta-arrow"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </a>
+
+      <p class="tt-cta-note">
+        Tautan eksternal langsung ke kanal resmi Pinck Smile di TikTok Shop
+      </p>
+
+      <div class="tt-trust-row">
+        <span class="tt-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>Produk Original</span>
+        </span>
+        <span class="tt-trust-sep" aria-hidden="true"></span>
+        <span class="tt-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Belanja Aman</span>
+        </span>
+        <span class="tt-trust-sep" aria-hidden="true"></span>
+        <span class="tt-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+          </svg>
+          <span>Pengiriman Cepat</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:inline>
+  /* Strictly scoped under .tt-showcase and locked cleanly inside the 420px mobile canvas */
+  .tt-showcase {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 36px 16px 38px;
+    background:
+      radial-gradient(ellipse 85% 58% at 78% 24%, #ffd9ee 0%, rgba(255, 217, 238, 0) 68%),
+      radial-gradient(ellipse 80% 62% at 18% 82%, #fde6f2 0%, rgba(253, 230, 242, 0) 70%),
+      linear-gradient(160deg, #fff9fc 0%, #ffedf7 48%, #f9d6ea 100%);
+    border-top: 1px solid rgba(216, 27, 117, 0.16);
+    border-bottom: 1px solid rgba(216, 27, 117, 0.16);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #3b1028;
+    isolation: isolate;
+  }
+
+  .tt-glow {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(42px);
+  }
+
+  .tt-glow--top {
+    width: 220px;
+    height: 220px;
+    top: -90px;
+    left: -50px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .tt-glow--right {
+    width: 240px;
+    height: 240px;
+    top: 18%;
+    right: -85px;
+    background: rgba(233, 62, 140, 0.22);
+  }
+
+  .tt-glow--bottom {
+    width: 220px;
+    height: 220px;
+    bottom: -95px;
+    left: 26%;
+    background: rgba(244, 158, 200, 0.34);
+  }
+
+  /* Soft floating rose petals */
+  .tt-petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .tt-petal {
+    position: absolute;
+    border-radius: 80% 18% 72% 28% / 64% 34% 70% 30%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(244, 143, 191, 0.62));
+    box-shadow: 0 6px 16px rgba(176, 21, 96, 0.14);
+    animation: ttPetalDrift 9s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .tt-petal--1 {
+    --r: -22deg;
+    width: 28px;
+    height: 19px;
+    top: 9%;
+    left: 5%;
+    animation-duration: 10s;
+  }
+
+  .tt-petal--2 {
+    --r: 35deg;
+    width: 22px;
+    height: 15px;
+    top: 19%;
+    right: 6%;
+    animation-duration: 8.5s;
+    animation-delay: -2s;
+  }
+
+  .tt-petal--3 {
+    --r: -16deg;
+    width: 32px;
+    height: 22px;
+    bottom: 20%;
+    right: 4%;
+    opacity: 0.78;
+    animation-duration: 11s;
+    animation-delay: -4s;
+  }
+
+  .tt-petal--4 {
+    --r: 48deg;
+    width: 18px;
+    height: 12px;
+    bottom: 34%;
+    left: 8%;
+    opacity: 0.65;
+    animation-duration: 9.2s;
+    animation-delay: -1s;
+  }
+
+  .tt-petal--5 {
+    --r: 18deg;
+    width: 24px;
+    height: 16px;
+    bottom: 6%;
+    left: 10%;
+    opacity: 0.6;
+    animation-duration: 12s;
+    animation-delay: -5s;
+  }
+
+  .tt-sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9), 0 0 14px 3px rgba(233, 62, 140, 0.35);
+    animation: ttSparklePulse 3.8s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .tt-sparkle--1 { top: 22%; right: 20%; animation-delay: 0s; }
+  .tt-sparkle--2 { bottom: 32%; right: 12%; animation-delay: -1.4s; }
+  .tt-sparkle--3 { top: 56%; left: 16%; animation-delay: -2.2s; }
+
+  @keyframes ttPetalDrift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+    50% { transform: translate3d(6px, -11px, 0) rotate(calc(var(--r, 0deg) + 12deg)); }
+  }
+
+  @keyframes ttSparklePulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 0.95; transform: scale(1.25); }
+  }
+
+  @keyframes ttBottleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes ttRingBreathe {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.72; }
+    50% { transform: translateX(-50%) scale(1.04); opacity: 0.95; }
+  }
+
+  /* Strictly matches 420px Scalev canvas */
+  .tt-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .tt-copy {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Brand lockup */
+  .tt-brand-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .tt-lotus {
+    width: 30px;
+    height: 20px;
+    margin-bottom: 2px;
+  }
+
+  .tt-brand-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.06;
+    color: #c2186a;
+    letter-spacing: -0.02em;
+  }
+
+  .tt-brand-sub {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9e2260;
+  }
+
+  /* Official Store Badge */
+  .tt-badge-wrap {
+    margin-bottom: 12px;
+  }
+
+  .tt-official-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #d81b75 0%, #b01560 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 18px -6px rgba(176, 21, 96, 0.55);
+  }
+
+  .tt-badge-tiktok {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* Headline & Subheadline */
+  .tt-headline {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #3b1028;
+    text-wrap: balance;
+  }
+
+  .tt-headline-accent {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #d81b75;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+  }
+
+  .tt-headline-tiktok {
+    color: #140811;
+    font-weight: 800;
+  }
+
+  .tt-subheadline {
+    margin: 10px auto 0;
+    max-width: 320px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #5b3048;
+    font-weight: 500;
+  }
+
+  /* Product 3D Floating Visual Stage */
+  .tt-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+  }
+
+  .tt-stage {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tt-halo-ring {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 248px;
+    height: 248px;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(244, 158, 200, 0.36));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 20px 44px -16px rgba(176, 21, 96, 0.28);
+    animation: ttRingBreathe 6s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  .tt-halo-core {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    width: 196px;
+    height: 196px;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255, 232, 245, 0.65) 62%, transparent 100%);
+    z-index: 0;
+  }
+
+  .tt-product-float {
+    position: relative;
+    z-index: 2;
+    animation: ttBottleFloat 4.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .tt-product-glass {
+    width: 222px;
+    height: 222px;
+    border-radius: 32px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #ffffff;
+    box-shadow:
+      0 22px 40px -14px rgba(122, 28, 75, 0.34),
+      0 6px 16px -6px rgba(233, 62, 140, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .tt-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 22px;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tt-stage:hover .tt-product-img {
+    transform: scale(1.03);
+  }
+
+  /* Sculpted Rose Pedestal */
+  .tt-pedestal {
+    position: relative;
+    z-index: 1;
+    width: 226px;
+    margin-top: -15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tt-pedestal-top {
+    width: 100%;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff9fc 0%, #f8c6e0 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tt-pedestal-body {
+    width: 96%;
+    height: 22px;
+    margin-top: -9px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: linear-gradient(90deg, #f3b5d6 0%, #ffe6f3 38%, #eab0cf 74%, #d98cb7 100%);
+    box-shadow: 0 12px 22px -10px rgba(122, 28, 75, 0.42);
+  }
+
+  .tt-pedestal-shadow {
+    width: 82%;
+    height: 10px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(122, 28, 75, 0.24) 0%, transparent 72%);
+  }
+
+  .tt-stage-caption {
+    position: relative;
+    z-index: 3;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7a1c4b;
+  }
+
+  .tt-stage-caption-sep {
+    color: #d81b75;
+  }
+
+  .tt-stage-caption-sub {
+    color: #5b3048;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* CTA Wrap */
+  .tt-cta-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Premium Glossy Dark TikTok Shop CTA */
+  .tt-cta-btn {
+    position: relative;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px 18px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #1b171b 0%, #09080a 60%, #1e0a16 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border: 1.5px solid transparent;
+    background-clip: padding-box;
+    box-shadow:
+      0 12px 26px -10px rgba(20, 8, 17, 0.55),
+      -3px 0 16px -6px rgba(37, 244, 238, 0.58),
+      3px 0 18px -6px rgba(254, 44, 85, 0.65);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+  }
+
+  .tt-cta-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    padding: 1.5px;
+    background: linear-gradient(95deg, #25f4ee 0%, rgba(255, 255, 255, 0.45) 45%, #fe2c55 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .tt-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: left 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .tt-cta-btn:hover {
+    transform: translateY(-2px) scale(1.012);
+    box-shadow:
+      0 18px 34px -10px rgba(20, 8, 17, 0.62),
+      -5px 0 22px -4px rgba(37, 244, 238, 0.72),
+      5px 0 24px -4px rgba(254, 44, 85, 0.8);
+  }
+
+  .tt-cta-btn:hover::after {
+    left: 140%;
+  }
+
+  .tt-cta-btn:focus-visible {
+    outline: 3px solid #d81b75;
+    outline-offset: 4px;
+  }
+
+  .tt-cta-icon {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .tt-tiktok-glyph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tt-tiktok-glyph--cyan {
+    color: #25f4ee;
+    transform: translate(-1.5px, -1px);
+  }
+
+  .tt-tiktok-glyph--pink {
+    color: #fe2c55;
+    transform: translate(1.5px, 1px);
+  }
+
+  .tt-tiktok-glyph--white {
+    color: #ffffff;
+  }
+
+  .tt-cta-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+  }
+
+  .tt-cta-label {
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .tt-cta-arrow {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tt-cta-btn:hover .tt-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  .tt-cta-note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #7c4a66;
+  }
+
+  /* Trust Strip */
+  .tt-trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 4px;
+  }
+
+  .tt-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7a1c4b;
+    white-space: nowrap;
+  }
+
+  .tt-trust-item svg {
+    width: 14px;
+    height: 14px;
+    color: #d81b75;
+    flex-shrink: 0;
+  }
+
+  .tt-trust-sep {
+    width: 1px;
+    height: 12px;
+    background: rgba(122, 28, 75, 0.22);
+  }
+
+  /* Scroll Reveal (fallback visible if JS disabled) */
+  .tt-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tt-showcase.tt-js-ready .tt-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .tt-showcase.tt-js-ready.tt-is-visible .tt-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tt-reveal--delay {
+    transition-delay: 100ms;
+  }
+
+  /* Compact screen guard (<= 375px) */
+  @media (max-width: 375px) {
+    .tt-showcase {
+      padding: 32px 14px 34px;
+    }
+
+    .tt-headline {
+      font-size: 25px;
+    }
+
+    .tt-cta-btn {
+      font-size: 13px;
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .tt-product-glass {
+      width: 204px;
+      height: 204px;
+    }
+
+    .tt-halo-ring {
+      width: 228px;
+      height: 228px;
+    }
+  }
+
+  /* Reduced Motion Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .tt-petal,
+    .tt-sparkle,
+    .tt-halo-ring,
+    .tt-product-float {
+      animation: none !important;
+    }
+
+    .tt-reveal,
+    .tt-stage,
+    .tt-cta-btn,
+    .tt-cta-btn::after,
+    .tt-cta-arrow,
+    .tt-product-img {
+      transition: none !important;
+    }
+
+    .tt-showcase.tt-js-ready .tt-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var section = document.getElementById("tiktok-shop-showcase");
+    if (!section) return;
+
+    var reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      section.classList.add("tt-js-ready");
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              section.classList.add("tt-is-visible");
+              observer.unobserve(section);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      observer.observe(section);
+    }
+
+    // Subtle 3D tilt micro-interaction on pointers that support hover
+    var tiltStage = section.querySelector("[data-tt-tilt-stage]");
+    var tiltCard = section.querySelector("[data-tt-tilt-card]");
+    if (!reduceMotion && tiltStage && tiltCard && window.matchMedia("(hover: hover)").matches) {
+      tiltStage.addEventListener("mousemove", function (e) {
+        var rect = tiltStage.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform =
+          "rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg)";
+      });
+      tiltStage.addEventListener("mouseleave", function () {
+        tiltCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+  })();
+</script>

@@ -2,17 +2,22 @@
 import { SEO } from "astro-seo";
 import "@fontsource-variable/inter/index.css";
 import "../styles/global.css";
+import TikTokShopShowcase from "@/components/tiktok-shop-showcase.astro";
 
 interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  showTikTokShowcase?: boolean;
+  tiktokShopUrl?: string;
 }
 
 const {
   title = "Promo Spesial Pinck Smile — Female Mood Booster untuk Wanita Dewasa",
   description = "Kenali faktor yang memengaruhi mood, rasa percaya diri, dan kenyamanan dalam hubungan intim. Temukan informasi produk Pinck Smile, cara penggunaan sesuai label, dan pilihan pemesanan.",
   canonicalPath = "/female-mood-booster",
+  showTikTokShowcase = false,
+  tiktokShopUrl = "https://t.co/BzZpuazhVX",
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : "https://pinck-smile.pincksmile.workers.dev";
@@ -78,7 +83,7 @@ const runningCards = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
       rel="stylesheet"
     />
 
@@ -519,6 +524,10 @@ const runningCards = [
           </div>
         </div>
       </section>
+
+      {showTikTokShowcase && (
+        <TikTokShopShowcase tiktokShopUrl={tiktokShopUrl} />
+      )}
 
       <!-- ===================================================================== -->
       <!-- POSTER 6: WHATSAPP PHONE MOCKUP & CONSULTANT (Matches Image 6)        -->
